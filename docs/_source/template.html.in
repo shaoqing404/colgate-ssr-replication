@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="blueAI 的高露洁购买意愿研究复现。探索自建 DeepSeek 样本、查看真实模型回答，对照论文中 57 个产品概念的人机评分。">
+<title>高露洁购买意愿研究复现｜blueAI 后续研究</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./board.css"><script src="./board.js" defer></script></head>
+<body><a href="#main" class="skip">跳至看板</a>
+<header><div class="wrap headrow"><a class="identity" href="#main"><span class="wordmark">blueAI</span><span class="division">后续研究</span></a>
+<nav aria-label="看板导航"><a href="#experiment">模拟实验</a><a href="#paper">论文复核</a><a href="#limits">复现边界</a></nav></div></header>
+<main id="main"><div class="hero"><div class="wrap hero-grid"><div>
+<h1>高露洁购买意愿<br>研究复现</h1>
+<p class="lede">我们从高露洁与 PyMC Labs 的公开图表重算 57 个概念的结果，再让 DeepSeek 评价一款示例沐浴露。即使产品和人群相同，三种问法与评分方式也会给出不同的购买意愿。</p>
+<div class="source-links"><a href="@guide">阅读独立复现指南</a><a href="@repo">查看 GitHub 仓库</a></div></div>
+<div class="chartcard"><h2 style="font-size:23px">DeepSeek 怎么给这瓶沐浴露打分？</h2>
+<div id="method-picker" class="method-picker" role="radiogroup" aria-label="切换评分方法" hidden>@method_controls</div>
+<div id="method-charts" aria-live="polite">@method_charts</div></div></div></div>
+<dl class="wrap keyline"><div><dt>论文图表重算</dt><dd><b>21 / 33</b> 个方法条件</dd></div>
+<div><dt>可复核的统计量</dt><dd><b>105 / 105</b> 符合刊载精度</dd></div>
+<div><dt>我们自建的模拟样本</dt><dd><b>8</b> 个画像，<b>0</b> 名真人</dd></div></dl>
+<section id="experiment" class="wrap section"><h2>我们的数据是怎么生成的？</h2>
+<p class="section-intro">我们没有取得高露洁原始受访者数据集。下图是 blueAI 用一个公开概念自建的实验，从输入到逐条回答、评分及向量均可追溯。</p>
+<ol class="flow"><li><strong>转录 1 张示例卡</strong><p>将论文图 5 的 AURAFOAM 香氛沐浴露文案转成英文纯文本。作者用这张卡展示产品概念的形式。</p></li>
+<li><strong>编写 8 个等权画像</strong><p>每个画像仅设年龄、性别、美国地区与家庭年收入。每种问法对每个画像独立问两次。</p></li>
+<li><strong>保留 48 个有效输出</strong><p>DeepSeek 生成 16 条自由回答和 16 个直接评分，再对自由回答逐条给出 16 个整数评分。</p></li>
+<li><strong>计算五档购买意愿</strong><p>Qwen3-Embedding-8B 编码 16 条回答和 30 条自拟参照句，得到 46 个向量。按六套参照句等权计算 SSR。</p></li></ol>
+<div class="person-layout"><div class="context"><h3>同一画像，两次如何回答？</h3>
+<p>输入都只包含四项人口属性。比如 P06 第一次想先闻香味，第二次称自己偏爱无香型。这个偏好由模型在回答中补出，输入画像没有给定。</p>
+<p class="small">DeepSeek-V4.1-Flash-1017。自由回答和直接评分的温度为 0.5，top-p 为 0.9。后续整数判分的温度为 0.3，top-p 为 1.0。每次调用均使用新会话。下方可查看逐条模型英文原答。</p>
+<div class="source-links"><a href="@data">画像与完整提问</a><a href="@response">逐条模型记录</a><a href="@scores">逐次评分</a></div>
+</div><div class="panel"><div id="profile-picker" hidden><label class="control" for="profile">查看模拟画像</label><select id="profile">@profile_options</select></div>
+<div id="profiles" aria-live="polite">@profiles</div></div></div></section>
+<div class="paper"><section id="paper" class="wrap section"><h2>论文原图能验回哪些数字？</h2>
+<p class="section-intro">这部分使用作者发表的真人与模型分布。每条记录对应一个调查编号和方法条件，共还原 57 个概念 × 12 种条件的 684 条记录。公开图中保留了各档比例，原始逐人问卷仍有缺口。</p>
+<div class="paper-layout"><div class="context"><h3>比较同一批 57 个概念</h3>
+<p>以 GPT-4o、图卡、完整可用画像、温度 0.5 为例。R 衡量跨概念的真人均分与模型均分之间的线性关系。K 比较五档累计分布，越接近 1，两组分布越接近。</p>
+<table class="paperstats"><thead><tr><th scope="col">评分方式</th><th scope="col">均分相关 R</th><th scope="col">平均 K</th></tr></thead><tbody>
+<tr><td>直接给分 DLR</td><td>0.661</td><td>0.256</td></tr><tr><td>回答后判分 FLR</td><td>0.687</td><td>0.716</td></tr><tr><td>语义评分 SSR</td><td>0.724</td><td>0.883</td></tr></tbody></table>
+<p class="small observation">若分别按真人均分和 GPT-4o SSR 均分选前十，两个名单只重合 4 项。这是我们在发表样本上另做的名单核对。</p>
+<div class="source-links"><a href="@csv">逐概念五档数据</a><a href="@audit">表 1 逐项核验</a></div></div>
+<div class="panel"><h3>哪一份调查最像真人？</h3><p class="small" style="margin-top:8px">按各概念的 K 排序，取最高、第 29 名和最低。调查编号来自论文，原始产品名称未公开。</p>
+<div id="survey-picker" hidden><label class="control" for="survey">选择 GPT-4o SSR 调查</label><select id="survey">@example_options</select></div>
+<div id="surveys" aria-live="polite">@examples</div></div></div></section></div>
+<section id="limits" class="wrap section"><h2>哪些问题仍然开放？</h2>
+<p class="section-intro">有限提问让我们观察模型在给定画像与问法下的回答分布。论文的嵌入空间用于比较文本含义。由这些输出反推模型内部如何决策，仍缺少证据。</p>
+<div class="issues"><article><h3>缺少原始调查材料</h3><p>原来的 57 张正式概念卡、逐人答卷、个人模拟评分及完整原始锚句未随论文公开。我们的示例卡没有配对真人问卷，无法计算这个 DeepSeek 实验的人机匹配率。</p></article>
+<article><h3>90.2% 需要逐人评分</h3><p>作者的 90.2% 是 2,000 轮拆半中，人机相关均值与两组真人相关均值之比。同一套概念分布可以来自不同的个体评分，仅用图表无法唯一确定这个比值。</p></article>
+<article><h3>回答会受评分方法影响</h3><p>直接打分时，16 次有 13 次选 3 分。换用不同参照句，同一批回答的 SSR 均分范围为 3.12–3.76。要评判哪种方法更接近顾客，仍需配对真人数据。</p></article></div>
+<div class="source-links sourcebox"><a href="@guide">如何独立复现</a><a href="@report">完整复现结论</a><a href="@sample">DeepSeek 实验详报</a><a href="@counter">拆半对照算例</a></div></section>
+</main><footer><div class="wrap"><span>论文数据引自 Benjamin F. Maier 等，arXiv:2510.08338v3（CC BY 4.0）。本页重算并重绘部分图表。</span><span><a href="https://arxiv.org/abs/2510.08338v3">论文原文</a>　<a href="@lic">原创权利声明</a>　<a href="@third">第三方署名与许可</a></span></div></footer>
+</body></html>

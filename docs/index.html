@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="blueAI 的高露洁购买意愿研究复现。探索自建 DeepSeek 样本、查看真实模型回答，对照论文中 57 个产品概念的人机评分。">
+<title>高露洁购买意愿研究复现｜blueAI 后续研究</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./board.css"><script src="./board.js" defer></script></head>
+<body><a href="#main" class="skip">跳至看板</a>
+<header><div class="wrap headrow"><a class="identity" href="#main"><span class="wordmark">blueAI</span><span class="division">后续研究</span></a>
+<nav aria-label="看板导航"><a href="#experiment">模拟实验</a><a href="#paper">论文复核</a><a href="#limits">复现边界</a></nav></div></header>
+<main id="main"><div class="hero"><div class="wrap hero-grid"><div>
+<h1>高露洁购买意愿<br>研究复现</h1>
+<p class="lede">我们从高露洁与 PyMC Labs 的公开图表重算 57 个概念的结果，再让 DeepSeek 评价一款示例沐浴露。即使产品和人群相同，三种问法与评分方式也会给出不同的购买意愿。</p>
+<div class="source-links"><a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/论文复现/我们如何复现.md">阅读独立复现指南</a><a href="https://github.com/shaoqing404/colgate-ssr-replication">查看 GitHub 仓库</a></div></div>
+<div class="chartcard"><h2 style="font-size:23px">DeepSeek 怎么给这瓶沐浴露打分？</h2>
+<div id="method-picker" class="method-picker" role="radiogroup" aria-label="切换评分方法" hidden><label class="method-option"><input type="radio" name="score-method" value="dlr"><span>直接给分</span></label><label class="method-option"><input type="radio" name="score-method" value="flr"><span>回答后判分</span></label><label class="method-option"><input type="radio" name="score-method" value="ssr" checked><span>语义评分</span></label></div>
+<div id="method-charts" aria-live="polite"><figure class="method-chart" data-method="dlr">
+      <figcaption class="fig-lead"><span>直接给分均分</span><strong>3.0625<small> / 5</small></strong></figcaption>
+      <div class="chart"><div class="column"><b>0.0%</b><span class="bar" style="--level:0.00000%"></span></div><div class="column"><b>6.2%</b><span class="bar" style="--level:6.25000%"></span></div><div class="column"><b>81.2%</b><span class="bar" style="--level:81.25000%"></span></div><div class="column"><b>12.5%</b><span class="bar" style="--level:12.50000%"></span></div><div class="column"><b>0.0%</b><span class="bar" style="--level:0.00000%"></span></div></div><div class="xlabels"><span>1 分</span><span>2 分</span><span>3 分</span><span>4 分</span><span>5 分</span></div>
+      <p class="small">直接向模型收集的 16 个整数。</p>
+    </figure><figure class="method-chart" data-method="flr">
+      <figcaption class="fig-lead"><span>回答后判分均分</span><strong>2.7500<small> / 5</small></strong></figcaption>
+      <div class="chart"><div class="column"><b>0.0%</b><span class="bar" style="--level:0.00000%"></span></div><div class="column"><b>37.5%</b><span class="bar" style="--level:37.50000%"></span></div><div class="column"><b>50.0%</b><span class="bar" style="--level:50.00000%"></span></div><div class="column"><b>12.5%</b><span class="bar" style="--level:12.50000%"></span></div><div class="column"><b>0.0%</b><span class="bar" style="--level:0.00000%"></span></div></div><div class="xlabels"><span>1 分</span><span>2 分</span><span>3 分</span><span>4 分</span><span>5 分</span></div>
+      <p class="small">将 16 条自由回答逐条交给模型判为整数。</p>
+    </figure><figure class="method-chart" data-method="ssr">
+      <figcaption class="fig-lead"><span>语义评分均分</span><strong>3.2877<small> / 5</small></strong></figcaption>
+      <div class="chart"><div class="column"><b>1.8%</b><span class="bar" style="--level:1.84659%"></span></div><div class="column"><b>23.0%</b><span class="bar" style="--level:23.00808%"></span></div><div class="column"><b>32.9%</b><span class="bar" style="--level:32.87120%"></span></div><div class="column"><b>29.1%</b><span class="bar" style="--level:29.07975%"></span></div><div class="column"><b>13.2%</b><span class="bar" style="--level:13.19438%"></span></div></div><div class="xlabels"><span>1 分</span><span>2 分</span><span>3 分</span><span>4 分</span><span>5 分</span></div>
+      <p class="small">16 条自由回答的五档平均概率权重。</p>
+    </figure></div></div></div></div>
+<dl class="wrap keyline"><div><dt>论文图表重算</dt><dd><b>21 / 33</b> 个方法条件</dd></div>
+<div><dt>可复核的统计量</dt><dd><b>105 / 105</b> 符合刊载精度</dd></div>
+<div><dt>我们自建的模拟样本</dt><dd><b>8</b> 个画像，<b>0</b> 名真人</dd></div></dl>
+<section id="experiment" class="wrap section"><h2>我们的数据是怎么生成的？</h2>
+<p class="section-intro">我们没有取得高露洁原始受访者数据集。下图是 blueAI 用一个公开概念自建的实验，从输入到逐条回答、评分及向量均可追溯。</p>
+<ol class="flow"><li><strong>转录 1 张示例卡</strong><p>将论文图 5 的 AURAFOAM 香氛沐浴露文案转成英文纯文本。作者用这张卡展示产品概念的形式。</p></li>
+<li><strong>编写 8 个等权画像</strong><p>每个画像仅设年龄、性别、美国地区与家庭年收入。每种问法对每个画像独立问两次。</p></li>
+<li><strong>保留 48 个有效输出</strong><p>DeepSeek 生成 16 条自由回答和 16 个直接评分，再对自由回答逐条给出 16 个整数评分。</p></li>
+<li><strong>计算五档购买意愿</strong><p>Qwen3-Embedding-8B 编码 16 条回答和 30 条自拟参照句，得到 46 个向量。按六套参照句等权计算 SSR。</p></li></ol>
+<div class="person-layout"><div class="context"><h3>同一画像，两次如何回答？</h3>
+<p>输入都只包含四项人口属性。比如 P06 第一次想先闻香味，第二次称自己偏爱无香型。这个偏好由模型在回答中补出，输入画像没有给定。</p>
+<p class="small">DeepSeek-V4.1-Flash-1017。自由回答和直接评分的温度为 0.5，top-p 为 0.9。后续整数判分的温度为 0.3，top-p 为 1.0。每次调用均使用新会话。下方可查看逐条模型英文原答。</p>
+<div class="source-links"><a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/论文复现/公开概念实验/experiment.json">画像与完整提问</a><a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/论文复现/公开概念实验/observed/raw.jsonl">逐条模型记录</a><a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/论文复现/公开概念实验/observed/summary.json">逐次评分</a></div>
+</div><div class="panel"><div id="profile-picker" hidden><label class="control" for="profile">查看模拟画像</label><select id="profile"><option value="P01">P01　23 岁，女，美国东北部</option><option value="P02">P02　31 岁，男，美国中西部</option><option value="P03">P03　38 岁，女，美国南部</option><option value="P04">P04　45 岁，男，美国西部</option><option value="P05">P05　52 岁，女，美国中西部</option><option value="P06" selected>P06　60 岁，男，美国东北部</option><option value="P07">P07　67 岁，女，美国西部</option><option value="P08">P08　27 岁，男，美国南部</option></select></div>
+<div id="profiles" aria-live="polite"><article data-profile="P01"><h4 class="profile-meta">P01　23 岁，女，美国东北部，家庭年收入 35,000–49,999 美元</h4><div class="answer"><small>第 1 次自由回答</small><blockquote lang="en">3 out of 5 — I’m curious about the Calm scent and like the sulfate-free/sustainable angle, but I’d probably wait for a sale or sample before buying at a premium body-wash price.</blockquote>
+        <p class="small">回答后判分 3 / 5　·　SSR 期望分 3.65 / 5</p></div><div class="answer"><small>第 2 次自由回答</small><blockquote lang="en">2 out of 5 — somewhat unlikely. The mood-infused concept sounds gimmicky to me, and at my budget I’d rather stick with a cheaper body wash I already trust. I might try a sample, but I probably wouldn’t buy a full-size bottle.</blockquote>
+        <p class="small">回答后判分 2 / 5　·　SSR 期望分 2.95 / 5</p></div></article><article data-profile="P02"><h4 class="profile-meta">P02　31 岁，男，美国中西部，家庭年收入 50,000–74,999 美元</h4><div class="answer"><small>第 1 次自由回答</small><blockquote lang="en">Somewhat unlikely — I’d probably stick with my usual body wash unless it’s on sale. The Energize scent might get me to try it once, but the mood claims feel a bit gimmicky to me.</blockquote>
+        <p class="small">回答后判分 2 / 5　·　SSR 期望分 3.14 / 5</p></div><div class="answer"><small>第 2 次自由回答</small><blockquote lang="en">Somewhat likely — I like the scent options and skin-first formula, but I’d want to see the price before committing. Probably a 3 out of 5.</blockquote>
+        <p class="small">回答后判分 3 / 5　·　SSR 期望分 3.39 / 5</p></div></article><article data-profile="P03"><h4 class="profile-meta">P03　38 岁，女，美国南部，家庭年收入 75,000–99,999 美元</h4><div class="answer"><small>第 1 次自由回答</small><blockquote lang="en">Somewhat likely — maybe a 6/10. The Calm lavender + cedar option and sulfate-free formula appeal to me, but “neuro-aroma” sounds a bit gimmicky, and I’d want to smell it in person before spending on it.</blockquote>
+        <p class="small">回答后判分 4 / 5　·　SSR 期望分 3.51 / 5</p></div><div class="answer"><small>第 2 次自由回答</small><blockquote lang="en">Somewhat likely — maybe 3 out of 5. The skin-first formula and scents appeal to me, but I’d want to see the price and would be skeptical of the “mood-shifting” claims.</blockquote>
+        <p class="small">回答后判分 3 / 5　·　SSR 期望分 3.36 / 5</p></div></article><article data-profile="P04"><h4 class="profile-meta">P04　45 岁，男，美国西部，家庭年收入 100,000–149,999 美元</h4><div class="answer"><small>第 1 次自由回答</small><blockquote lang="en">Somewhat likely — 3 out of 5. The scent options and skin-first formula appeal to me, but I’m skeptical of the mood claims and would probably try a sample or wait for a sale first.</blockquote>
+        <p class="small">回答后判分 3 / 5　·　SSR 期望分 3.35 / 5</p></div><div class="answer"><small>第 2 次自由回答</small><blockquote lang="en">Somewhat likely — maybe 3 out of 5. I like the sulfate-free, skin-first angle, but the “mood-infused” claims feel a bit gimmicky, so I’d probably try one scent first rather than commit.</blockquote>
+        <p class="small">回答后判分 3 / 5　·　SSR 期望分 3.39 / 5</p></div></article><article data-profile="P05"><h4 class="profile-meta">P05　52 岁，女，美国中西部，家庭年收入 50,000–74,999 美元</h4><div class="answer"><small>第 1 次自由回答</small><blockquote lang="en">Somewhat unlikely. I like the sulfate-free formula and recycled packaging, but the “mood-coded” claims feel a bit gimmicky to me, and at my household income I’d need to see a reasonable price before trying it. I might pick up the Calm scent on sale.</blockquote>
+        <p class="small">回答后判分 2 / 5　·　SSR 期望分 3.19 / 5</p></div><div class="answer"><small>第 2 次自由回答</small><blockquote lang="en">Somewhat likely — I like the calming and energizing scent options and the skin-friendly formula, but at my household budget I’d probably try one first rather than buy all three.</blockquote>
+        <p class="small">回答后判分 4 / 5　·　SSR 期望分 3.59 / 5</p></div></article><article data-profile="P06"><h4 class="profile-meta">P06　60 岁，男，美国东北部，家庭年收入 75,000–99,999 美元</h4><div class="answer"><small>第 1 次自由回答</small><blockquote lang="en">Somewhat likely — about a 3 out of 5. The gentle, sulfate-free formula appeals to me, but the “mood-infused” fragrance claims feel a bit gimmicky, and I’d want to try the scent in person first.</blockquote>
+        <p class="small">回答后判分 3 / 5　·　SSR 期望分 3.49 / 5</p></div><div class="answer"><small>第 2 次自由回答</small><blockquote lang="en">2 out of 5 — not very likely. I prefer simple, unscented body wash, and the “mood-infused” claims feel a bit gimmicky to me.</blockquote>
+        <p class="small">回答后判分 2 / 5　·　SSR 期望分 2.79 / 5</p></div></article><article data-profile="P07"><h4 class="profile-meta">P07　67 岁，女，美国西部，家庭年收入 35,000–49,999 美元</h4><div class="answer"><small>第 1 次自由回答</small><blockquote lang="en">Somewhat unlikely (2/5). I’m cautious about heavily scented body washes and would want to see the price and try a sample first.</blockquote>
+        <p class="small">回答后判分 2 / 5　·　SSR 期望分 2.87 / 5</p></div><div class="answer"><small>第 2 次自由回答</small><blockquote lang="en">Not very likely—maybe 2 out of 5. I’m careful with scented body washes and would need to see a lower price or a sample first.</blockquote>
+        <p class="small">回答后判分 2 / 5　·　SSR 期望分 2.98 / 5</p></div></article><article data-profile="P08"><h4 class="profile-meta">P08　27 岁，男，美国南部，家庭年收入 100,000–149,999 美元</h4><div class="answer"><small>第 1 次自由回答</small><blockquote lang="en">3 out of 5 — somewhat likely. I’d try it if the price is reasonable, but the “mood” claims feel a bit gimmicky.</blockquote>
+        <p class="small">回答后判分 3 / 5　·　SSR 期望分 3.43 / 5</p></div><div class="answer"><small>第 2 次自由回答</small><blockquote lang="en">Moderately likely — 3 out of 5. I’d try the Focus or Energize version if it’s reasonably priced, but the mood/neuro-aroma claims sound a bit gimmicky.</blockquote>
+        <p class="small">回答后判分 3 / 5　·　SSR 期望分 3.53 / 5</p></div></article></div></div></div></section>
+<div class="paper"><section id="paper" class="wrap section"><h2>论文原图能验回哪些数字？</h2>
+<p class="section-intro">这部分使用作者发表的真人与模型分布。每条记录对应一个调查编号和方法条件，共还原 57 个概念 × 12 种条件的 684 条记录。公开图中保留了各档比例，原始逐人问卷仍有缺口。</p>
+<div class="paper-layout"><div class="context"><h3>比较同一批 57 个概念</h3>
+<p>以 GPT-4o、图卡、完整可用画像、温度 0.5 为例。R 衡量跨概念的真人均分与模型均分之间的线性关系。K 比较五档累计分布，越接近 1，两组分布越接近。</p>
+<table class="paperstats"><thead><tr><th scope="col">评分方式</th><th scope="col">均分相关 R</th><th scope="col">平均 K</th></tr></thead><tbody>
+<tr><td>直接给分 DLR</td><td>0.661</td><td>0.256</td></tr><tr><td>回答后判分 FLR</td><td>0.687</td><td>0.716</td></tr><tr><td>语义评分 SSR</td><td>0.724</td><td>0.883</td></tr></tbody></table>
+<p class="small observation">若分别按真人均分和 GPT-4o SSR 均分选前十，两个名单只重合 4 项。这是我们在发表样本上另做的名单核对。</p>
+<div class="source-links"><a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/论文复现/分布重算/五档分布.csv">逐概念五档数据</a><a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/论文复现/分布重算/表1独立核对.json">表 1 逐项核验</a></div></div>
+<div class="panel"><h3>哪一份调查最像真人？</h3><p class="small" style="margin-top:8px">按各概念的 K 排序，取最高、第 29 名和最低。调查编号来自论文，原始产品名称未公开。</p>
+<div id="survey-picker" hidden><label class="control" for="survey">选择 GPT-4o SSR 调查</label><select id="survey"><option value="353987">最像　调查 353987</option><option value="470724" selected>中位　调查 470724</option><option value="638010">最不像　调查 638010</option></select></div>
+<div id="surveys" aria-live="polite"><figure data-survey="353987"><figcaption class="kline"><span>最像　调查 353987</span><strong>K = 0.972</strong></figcaption>
+    <table class="compare-table"><thead><tr><th scope="col">档位</th><th scope="col">真人比例</th><th scope="col">GPT-4o 权重</th></tr></thead>
+    <tbody><tr><th scope="row">1 分</th>
+        <td>4.0%<div class="mini" aria-hidden="true"><i style="--value:4.00000%"></i></div></td>
+        <td>3.3%<div class="mini model" aria-hidden="true"><i style="--value:3.34385%"></i></div></td></tr><tr><th scope="row">2 分</th>
+        <td>6.0%<div class="mini" aria-hidden="true"><i style="--value:6.00000%"></i></div></td>
+        <td>9.4%<div class="mini model" aria-hidden="true"><i style="--value:9.40751%"></i></div></td></tr><tr><th scope="row">3 分</th>
+        <td>12.5%<div class="mini" aria-hidden="true"><i style="--value:12.50001%"></i></div></td>
+        <td>9.8%<div class="mini model" aria-hidden="true"><i style="--value:9.78336%"></i></div></td></tr><tr><th scope="row">4 分</th>
+        <td>39.5%<div class="mini" aria-hidden="true"><i style="--value:39.50000%"></i></div></td>
+        <td>37.3%<div class="mini model" aria-hidden="true"><i style="--value:37.34990%"></i></div></td></tr><tr><th scope="row">5 分</th>
+        <td>38.0%<div class="mini" aria-hidden="true"><i style="--value:38.00000%"></i></div></td>
+        <td>40.1%<div class="mini model" aria-hidden="true"><i style="--value:40.11535%"></i></div></td></tr></tbody></table></figure><figure data-survey="470724"><figcaption class="kline"><span>中位　调查 470724</span><strong>K = 0.899</strong></figcaption>
+    <table class="compare-table"><thead><tr><th scope="col">档位</th><th scope="col">真人比例</th><th scope="col">GPT-4o 权重</th></tr></thead>
+    <tbody><tr><th scope="row">1 分</th>
+        <td>6.0%<div class="mini" aria-hidden="true"><i style="--value:6.00000%"></i></div></td>
+        <td>6.9%<div class="mini model" aria-hidden="true"><i style="--value:6.88151%"></i></div></td></tr><tr><th scope="row">2 分</th>
+        <td>7.3%<div class="mini" aria-hidden="true"><i style="--value:7.33333%"></i></div></td>
+        <td>16.3%<div class="mini model" aria-hidden="true"><i style="--value:16.34732%"></i></div></td></tr><tr><th scope="row">3 分</th>
+        <td>11.3%<div class="mini" aria-hidden="true"><i style="--value:11.33333%"></i></div></td>
+        <td>8.4%<div class="mini model" aria-hidden="true"><i style="--value:8.41769%"></i></div></td></tr><tr><th scope="row">4 分</th>
+        <td>34.7%<div class="mini" aria-hidden="true"><i style="--value:34.66667%"></i></div></td>
+        <td>37.8%<div class="mini model" aria-hidden="true"><i style="--value:37.82198%"></i></div></td></tr><tr><th scope="row">5 分</th>
+        <td>40.7%<div class="mini" aria-hidden="true"><i style="--value:40.66667%"></i></div></td>
+        <td>30.5%<div class="mini model" aria-hidden="true"><i style="--value:30.53150%"></i></div></td></tr></tbody></table></figure><figure data-survey="638010"><figcaption class="kline"><span>最不像　调查 638010</span><strong>K = 0.698</strong></figcaption>
+    <table class="compare-table"><thead><tr><th scope="col">档位</th><th scope="col">真人比例</th><th scope="col">GPT-4o 权重</th></tr></thead>
+    <tbody><tr><th scope="row">1 分</th>
+        <td>12.7%<div class="mini" aria-hidden="true"><i style="--value:12.66665%"></i></div></td>
+        <td>22.9%<div class="mini model" aria-hidden="true"><i style="--value:22.90729%"></i></div></td></tr><tr><th scope="row">2 分</th>
+        <td>9.3%<div class="mini" aria-hidden="true"><i style="--value:9.33333%"></i></div></td>
+        <td>29.3%<div class="mini model" aria-hidden="true"><i style="--value:29.25479%"></i></div></td></tr><tr><th scope="row">3 分</th>
+        <td>14.0%<div class="mini" aria-hidden="true"><i style="--value:14.00000%"></i></div></td>
+        <td>8.6%<div class="mini model" aria-hidden="true"><i style="--value:8.63776%"></i></div></td></tr><tr><th scope="row">4 分</th>
+        <td>35.3%<div class="mini" aria-hidden="true"><i style="--value:35.33335%"></i></div></td>
+        <td>19.2%<div class="mini model" aria-hidden="true"><i style="--value:19.23112%"></i></div></td></tr><tr><th scope="row">5 分</th>
+        <td>28.7%<div class="mini" aria-hidden="true"><i style="--value:28.66667%"></i></div></td>
+        <td>20.0%<div class="mini model" aria-hidden="true"><i style="--value:19.96904%"></i></div></td></tr></tbody></table></figure></div></div></div></section></div>
+<section id="limits" class="wrap section"><h2>哪些问题仍然开放？</h2>
+<p class="section-intro">有限提问让我们观察模型在给定画像与问法下的回答分布。论文的嵌入空间用于比较文本含义。由这些输出反推模型内部如何决策，仍缺少证据。</p>
+<div class="issues"><article><h3>缺少原始调查材料</h3><p>原来的 57 张正式概念卡、逐人答卷、个人模拟评分及完整原始锚句未随论文公开。我们的示例卡没有配对真人问卷，无法计算这个 DeepSeek 实验的人机匹配率。</p></article>
+<article><h3>90.2% 需要逐人评分</h3><p>作者的 90.2% 是 2,000 轮拆半中，人机相关均值与两组真人相关均值之比。同一套概念分布可以来自不同的个体评分，仅用图表无法唯一确定这个比值。</p></article>
+<article><h3>回答会受评分方法影响</h3><p>直接打分时，16 次有 13 次选 3 分。换用不同参照句，同一批回答的 SSR 均分范围为 3.12–3.76。要评判哪种方法更接近顾客，仍需配对真人数据。</p></article></div>
+<div class="source-links sourcebox"><a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/论文复现/我们如何复现.md">如何独立复现</a><a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/论文复现/复现结论.md">完整复现结论</a><a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/论文复现/公开概念实验/实验说明.md">DeepSeek 实验详报</a><a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/论文复现/图表重算/同分布不同达成率.json">拆半对照算例</a></div></section>
+</main><footer><div class="wrap"><span>论文数据引自 Benjamin F. Maier 等，arXiv:2510.08338v3（CC BY 4.0）。本页重算并重绘部分图表。</span><span><a href="https://arxiv.org/abs/2510.08338v3">论文原文</a>　<a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/LICENSE">原创权利声明</a>　<a href="https://github.com/shaoqing404/colgate-ssr-replication/blob/main/THIRD_PARTY_NOTICES.md">第三方署名与许可</a></span></div></footer>
+</body></html>
