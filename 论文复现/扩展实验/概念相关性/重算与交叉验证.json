@@ -1,0 +1,32 @@
+[
+  {
+    "method": "SSR",
+    "concepts": 57,
+    "R_recomputed": 0.6616700260263931,
+    "K_recomputed": 0.8054407250037792,
+    "human_mean_equal_concepts": 4.133333318178135,
+    "synthetic_mean_equal_concepts": 3.750712414714756,
+    "fig35_R_printed": 0.66,
+    "fig35_K_printed": 0.81,
+    "matched_points": 57,
+    "max_axis_error": 3.609549318106531e-06,
+    "scatter_pearson_R": 0.661669008775987,
+    "paper_rho_percent": 82,
+    "rho_recomputed": null
+  },
+  {
+    "method": "FLR",
+    "concepts": 57,
+    "R_recomputed": 0.6969754878792291,
+    "K_recomputed": 0.6245766715192833,
+    "human_mean_equal_concepts": 4.133332042069489,
+    "synthetic_mean_equal_concepts": 3.761475248277055,
+    "fig35_R_printed": 0.7,
+    "fig35_K_printed": 0.62,
+    "matched_points": 57,
+    "max_axis_error": 9.125210786997684e-06,
+    "scatter_pearson_R": 0.6969753854344665,
+    "paper_rho_percent": 91,
+    "rho_recomputed": null
+  }
+]

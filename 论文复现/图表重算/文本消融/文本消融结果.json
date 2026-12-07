@@ -1,0 +1,90 @@
+[
+  {
+    "model": "GPT-4o",
+    "method": "SSR",
+    "demographics": "full",
+    "concepts": 57,
+    "histogram_r": 0.6751895947124474,
+    "scatter_r": 0.6751895833450435,
+    "scatter_figure": 27,
+    "mean_ks_similarity": 0.8398655791786648,
+    "mean_synthetic_pi": 3.6281692344552994
+  },
+  {
+    "model": "GPT-4o",
+    "method": "SSR",
+    "demographics": "zero",
+    "concepts": 57,
+    "histogram_r": 0.4082094961272492,
+    "scatter_r": 0.40820949075014884,
+    "scatter_figure": 27,
+    "mean_ks_similarity": 0.9107560812240274,
+    "mean_synthetic_pi": 3.91743922983823
+  },
+  {
+    "model": "GPT-4o",
+    "method": "FLR",
+    "demographics": "full",
+    "concepts": 57,
+    "histogram_r": 0.561800151479626,
+    "scatter_r": 0.5618001568086907,
+    "scatter_figure": 27,
+    "mean_ks_similarity": 0.6430336264544767,
+    "mean_synthetic_pi": 3.393355262948854
+  },
+  {
+    "model": "GPT-4o",
+    "method": "FLR",
+    "demographics": "zero",
+    "concepts": 57,
+    "histogram_r": 0.3243844403389428,
+    "scatter_r": 0.3243844640011297,
+    "scatter_figure": 27,
+    "mean_ks_similarity": 0.5718494159325643,
+    "mean_synthetic_pi": 4.613530701446653
+  },
+  {
+    "model": "Gemini-2.0-Flash",
+    "method": "SSR",
+    "demographics": "full",
+    "concepts": 57,
+    "histogram_r": 0.5834364534450253,
+    "scatter_r": 0.5834364441819332,
+    "scatter_figure": 28,
+    "mean_ks_similarity": 0.7993990595937344,
+    "mean_synthetic_pi": 3.521319230433943
+  },
+  {
+    "model": "Gemini-2.0-Flash",
+    "method": "SSR",
+    "demographics": "zero",
+    "concepts": 57,
+    "histogram_r": 0.48146673251950317,
+    "scatter_r": 0.4814667264531371,
+    "scatter_figure": 28,
+    "mean_ks_similarity": 0.9062109976506425,
+    "mean_synthetic_pi": 3.895627676049929
+  },
+  {
+    "model": "Gemini-2.0-Flash",
+    "method": "FLR",
+    "demographics": "full",
+    "concepts": 57,
+    "histogram_r": 0.5894635049456158,
+    "scatter_r": 0.5894634971068449,
+    "scatter_figure": 28,
+    "mean_ks_similarity": 0.6189035100945584,
+    "mean_synthetic_pi": 3.572178362345408
+  },
+  {
+    "model": "Gemini-2.0-Flash",
+    "method": "FLR",
+    "demographics": "zero",
+    "concepts": 57,
+    "histogram_r": 0.47961854349011723,
+    "scatter_r": 0.47961855323048186,
+    "scatter_figure": 28,
+    "mean_ks_similarity": 0.6208845022256212,
+    "mean_synthetic_pi": 4.257887424917938
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "version": "86dcd2597c7824e4fd6546b884c5500c43a4b022",
+  "n_free_texts": 16,
+  "n_people": 8,
+  "n_anchor_sets": 6,
+  "real_human_rows": 0,
+  "grid": [
+    {
+      "scoring_temperature": 1.0,
+      "epsilon": 0.0,
+      "paper_per_set_then_average_pi": 3.287672448482651,
+      "official_mean_pi": 3.287672448482652,
+      "max_single_response_rating_prob_gap": 8.215650382226158e-15
+    },
+    {
+      "scoring_temperature": 0.5,
+      "epsilon": 0.0,
+      "paper_per_set_then_average_pi": 3.292299530046365,
+      "official_mean_pi": 3.262612420558159,
+      "max_single_response_rating_prob_gap": 0.04788904581721898
+    },
+    {
+      "scoring_temperature": 2.0,
+      "epsilon": 0.0,
+      "paper_per_set_then_average_pi": 3.29074508560969,
+      "official_mean_pi": 3.3030992781709103,
+      "max_single_response_rating_prob_gap": 0.049111966683671356
+    },
+    {
+      "scoring_temperature": 1.0,
+      "epsilon": 0.01,
+      "paper_per_set_then_average_pi": 3.243541541373239,
+      "official_mean_pi": 3.2024342276370374,
+      "max_single_response_rating_prob_gap": 0.04122544836333922
+    }
+  ],
+  "max_saved_vs_official_probability_gap": 7.549516567451064e-15,
+  "max_equivalent_eps_paper_0.01_package_0.005": 7.494005416219807e-15,
+  "mean_anchor_cosine_before_scoring": {
+    "pi": 3.2927227748450574,
+    "max_single_response_prob_gap": 0.0600869232402681
+  },
+  "mean_repeat_cosine_before_scoring": {
+    "pi": 3.3013003092152005,
+    "max_profile_prob_gap": 0.0353658283863096
+  },
+  "notes": "全部使用已有 DeepSeek 生成回答与 Qwen 向量，无真人评分。温度与 ε 的变化仅作数值敏感性验证。所有概率差的单位均为 0–1 概率。"
+}

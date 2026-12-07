@@ -1,0 +1,86 @@
+{
+  "seed": 20261201,
+  "iterations": 20000,
+  "concepts": 57,
+  "conditional_n": 9300,
+  "input_size_scenario": "Only survey 381177 has n=400; these are compatible sizes, not verified original sizes.",
+  "source_hashes": {
+    "五档分布.csv": "7cc09c6ff080eb8dc57aae0e802e6b834b96074aa8f60545077af0da82c3460a",
+    "真人拆半敏感性.json": "4ebeace33c80d11c31d838e5b4bd34a2908c57bf3deede229c63b0f541c59b20"
+  },
+  "within_survey_average": {
+    "Var(human_A_mean)": {
+      "formula": 0.0068805441750647775,
+      "observed": 0.006870465065789475,
+      "MC_SE": 9.515196757506654e-06
+    },
+    "Cov(human_A_mean,human_B_mean)": {
+      "formula": -0.0068805441750647775,
+      "observed": -0.006870465065789475,
+      "MC_SE": 9.515196757506656e-06
+    },
+    "Var(homogeneous_synthetic_mean)": {
+      "formula": 0.0,
+      "observed": 0.0,
+      "MC_SE": 0.0
+    },
+    "Var(polarized_synthetic_mean)": {
+      "formula": 0.008820447303128948,
+      "observed": 0.008809045388680584,
+      "MC_SE": 1.2049727424504925e-05
+    }
+  },
+  "across_survey_moments": {
+    "E[Cov(A,B)]": {
+      "formula": 0.03871065430725214,
+      "observed": 0.038719542819635897,
+      "MC_SE": 9.597860001690157e-06
+    },
+    "E[Var(A)]": {
+      "formula": 0.05247174265738169,
+      "observed": 0.05244047992985936,
+      "MC_SE": 3.686022807452292e-05
+    },
+    "E[Var(B)]": {
+      "formula": 0.05247174265738169,
+      "observed": 0.05248522836013644,
+      "MC_SE": 3.7033015397092194e-05
+    },
+    "E[Cov(A,homogeneous)]": {
+      "formula": 0.04819055844674724,
+      "observed": 0.04817694769445805,
+      "MC_SE": 2.8641927530527114e-05
+    },
+    "E[Var(homogeneous)]": {
+      "formula": 0.09710815446844583,
+      "observed": 0.09710815446844581,
+      "MC_SE": 9.813323202920407e-20
+    },
+    "E[Cov(A,polarized)]": {
+      "formula": 0.04819055844674724,
+      "observed": 0.04817781304320671,
+      "MC_SE": 3.592965685688272e-05
+    },
+    "E[Var(polarized)]": {
+      "formula": 0.10592860177157477,
+      "observed": 0.10592857353237443,
+      "MC_SE": 6.546944253809755e-05
+    }
+  },
+  "ratio_of_moments_xx": 0.7377428754370967,
+  "MC_mean_Pearson_xx": 0.7426032194085281,
+  "simulated_rho_by_construction": {
+    "homogeneous": {
+      "ratio_of_moments_xy": 0.675105062740107,
+      "MC_mean_Pearson_xy": 0.6754682598931624,
+      "MC_rho": 0.9095951138363799,
+      "MC_rho_SE": 0.0004654630881653151
+    },
+    "polarized": {
+      "ratio_of_moments_xy": 0.6463869729164307,
+      "MC_mean_Pearson_xy": 0.6473261215756705,
+      "MC_rho": 0.8716985122839296,
+      "MC_rho_SE": 0.000524103182614778
+    }
+  }
+}

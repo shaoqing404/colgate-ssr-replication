@@ -1,0 +1,30 @@
+{
+  "interpretation": "Constructed individual soft scores; these are not original respondent outputs, confidence bounds or extrema.",
+  "n_concepts": 57,
+  "n_people": 9300,
+  "n_400_survey": "381177",
+  "iterations": 100000,
+  "seed": 20261129,
+  "max_human_pmf_rounding_difference": 8.65135161176589e-07,
+  "max_source_synthetic_row_sum_deviation_before_normalization": 2.1628355639791152e-06,
+  "max_abs_difference_between_constructed_pooled_pmfs": 1.6653345369377348e-16,
+  "full_pearson_common": 0.7242585058873818,
+  "uniform_within_survey": {
+    "mean_xy": 0.6756001234718148,
+    "mean_xx": 0.7424779500860276,
+    "attainment_ratio": 0.909926178135709,
+    "ratio_monte_carlo_se": 0.00020810075744306984
+  },
+  "polarized_within_survey": {
+    "mean_xy": 0.64737395061005,
+    "mean_xx": 0.7424779500860276,
+    "attainment_ratio": 0.8719100015495971,
+    "ratio_monte_carlo_se": 0.00023510845599212417
+  },
+  "paired_difference_uniform_minus_polarized": {
+    "mean_xy": 0.028226172861764556,
+    "mean_xx": 0.7424779500860276,
+    "attainment_ratio": 0.03801617658611157,
+    "ratio_monte_carlo_se": 0.00012438339613710428
+  }
+}

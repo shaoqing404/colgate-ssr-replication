@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.token
+*.log
+*.py[cod]
+__pycache__/
+.venv/
+.ruff_cache/
+.pytest_cache/
+.playwright-cli/
+.cache/
+dist/

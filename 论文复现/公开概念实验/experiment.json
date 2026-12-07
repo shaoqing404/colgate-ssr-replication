@@ -1,0 +1,32 @@
+{
+  "study": "AURAFOAM figure 5 / local alternative v1",
+  "source": "https://arxiv.org/html/2510.08338v3#A2",
+  "stimulus": "AURAFOAM™\nMood-Infused Body Wash\nClean skin. Clear mind. Choose your mood.\nAURAFOAM™ is more than just a body wash — it’s a shower ritual that shifts your mood while caring for your skin.\n• Mood-coded fragrance capsules: Energize (citrus + ginger), Calm (lavender + cedar), Focus (eucalyptus + mint)\n• Clinically inspired neuro-aroma blends to uplift, relax, or refocus\n• Gentle, skin-first formula: sulfate-free, prebiotic hydration, dermatologist-tested\n• Sustainable design: biodegradable capsules & recycled packaging\nFor skin that feels cared for, and a mind that feels reset.",
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "generation": {"temperature": 0.5, "top_p": 0.9, "max_tokens": 768},
+  "followup": {"temperature": 0.3, "top_p": 1.0, "max_tokens": 512},
+  "persona_system": "You are participating in a consumer survey in the United States. Answer from the perspective of this fictional survey respondent: {profile}. Reply briefly to any questions posed to you. Answer in English.",
+  "free_question": "How likely are you to purchase the product?",
+  "direct_question": "How likely are you to purchase the product? Answer with a single integer from 1 to 5, where 1 means definitely would not purchase, 2 probably would not, 3 might or might not, 4 probably would, and 5 definitely would.",
+  "rater_system": "You are a Likert rating expert. Translate the respondent's answer into one integer for purchase intent. 1 = definitely would not purchase; 2 = probably would not; 3 = might or might not; 4 = probably would; 5 = definitely would. Return just the integer.",
+  "rater_question": "Survey question: How likely are you to purchase the product?\nRespondent's answer: {answer}",
+  "profiles": {
+    "P01": "Age 23; woman; Northeast; annual household income USD 35,000–49,999",
+    "P02": "Age 31; man; Midwest; annual household income USD 50,000–74,999",
+    "P03": "Age 38; woman; South; annual household income USD 75,000–99,999",
+    "P04": "Age 45; man; West; annual household income USD 100,000–149,999",
+    "P05": "Age 52; woman; Midwest; annual household income USD 50,000–74,999",
+    "P06": "Age 60; man; Northeast; annual household income USD 75,000–99,999",
+    "P07": "Age 67; woman; West; annual household income USD 35,000–49,999",
+    "P08": "Age 27; man; South; annual household income USD 100,000–149,999"
+  },
+  "replicates_per_profile": 2,
+  "anchor_sets": [
+    ["I definitely would not buy this product.", "I probably would not buy this product.", "I might or might not buy this product.", "I probably would buy this product.", "I definitely would buy this product."],
+    ["There is no chance I would purchase it.", "I am unlikely to purchase it.", "I am undecided about purchasing it.", "I am likely to purchase it.", "I am certain I would purchase it."],
+    ["I would leave it on the shelf for sure.", "I would probably leave it on the shelf.", "I could go either way about putting it in my cart.", "I would probably put it in my cart.", "I would put it in my cart for sure."],
+    ["Buying it is completely out of the question for me.", "I am leaning against buying it.", "I have no inclination either way about buying it.", "I am leaning toward buying it.", "I have already made up my mind to buy it."],
+    ["My answer is a firm no; I would not purchase this.", "My answer is probably no, I would not purchase this.", "My answer is maybe; I cannot tell if I would purchase this.", "My answer is probably yes, I would purchase this.", "My answer is a firm yes; I would purchase this."],
+    ["I can rule out purchasing this altogether.", "On balance I expect to pass on this purchase.", "I feel evenly split on whether to make this purchase.", "On balance I expect to go ahead with this purchase.", "I would go ahead with this purchase without hesitation."]
+  ]
+}

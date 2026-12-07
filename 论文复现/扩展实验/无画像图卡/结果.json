@@ -1,0 +1,77 @@
+{
+  "sha256": "5140e87d137080fb3dde42429852c635a42ac3e6cb2e272c68c4096a73a106e3",
+  "model": "Gemini 2.0 Flash",
+  "demographics": "none",
+  "stimulus": "image",
+  "generation_temperature": 0.5,
+  "figure_captions_for_SSR": "best reference set (4)",
+  "Table1_published": {
+    "SSR_best4": {
+      "R": 0.414,
+      "K": 0.91,
+      "PI": 4.09,
+      "rho_percent": 50.1
+    },
+    "SSR_avg": {
+      "R": 0.143,
+      "K": 0.91,
+      "PI": 3.94,
+      "rho_percent": 15.5
+    },
+    "FLR": {
+      "R": 0.53,
+      "K": 0.67,
+      "PI": 4.25,
+      "rho_percent": 64.3
+    }
+  },
+  "recomputed": {
+    "SSR": {
+      "Fig30_31_histograms": {
+        "concepts": 57,
+        "pearson_R": 0.1430772455416093,
+        "mean_KS_similarity": 0.9129293471583357,
+        "mean_cosine_similarity": 0.9795985506609759,
+        "mean_human_PI": 4.022076698285285,
+        "mean_synthetic_PI": 3.9403958681395586
+      },
+      "Fig29_scatter_R": 0.1435167147217717,
+      "Fig29_scatter_mean_synthetic_PI": 3.9405367629392,
+      "max_abs_difference_in_paired_synthetic_PI_between_plots": 0.001348932736910502,
+      "rho_recomputed": null
+    },
+    "FLR": {
+      "Fig30_31_histograms": {
+        "concepts": 57,
+        "pearson_R": 0.5300385807272548,
+        "mean_KS_similarity": 0.6733479966072919,
+        "mean_cosine_similarity": 0.7841463960191268,
+        "mean_human_PI": 4.022075841685876,
+        "mean_synthetic_PI": 4.246724931766487
+      },
+      "Fig29_scatter_R": 0.5300393320210184,
+      "Fig29_scatter_mean_synthetic_PI": 4.246725146199343,
+      "max_abs_difference_in_paired_synthetic_PI_between_plots": 6.311864244601395e-06,
+      "rho_recomputed": null
+    }
+  },
+  "appendix_D": {
+    "GPT4o_comparators": {
+      "SSR": {
+        "paper_K": 0.883,
+        "expected_K_over_random_29_of_57": 0.8829149557684906,
+        "SE_of_300_split_mean_under_independent_uniform_splits": 0.0004959458144385147,
+        "alternative_300_splits_seed_20261129_K": 0.8820086991684017
+      },
+      "FLR": {
+        "paper_K": 0.716,
+        "expected_K_over_random_29_of_57": 0.7163305254427548,
+        "SE_of_300_split_mean_under_independent_uniform_splits": 0.0008425359948293385,
+        "alternative_300_splits_seed_20261129_K": 0.7162543176518088
+      }
+    },
+    "LightGBM_K_reported_only": 0.797,
+    "LightGBM_rho_percent_reported_only": 64.6,
+    "original_split_membership_and_trained_tree_data_available": false
+  }
+}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>高露洁消费者问卷研究复现</title><style>
+:root{color-scheme:light;--ink:#202d29;--green:#245c49;--line:#d7e1da}
+*{box-sizing:border-box}body{margin:0;background:#fafbf8;color:var(--ink);font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:920px;margin:auto;background:white;padding:32px clamp(18px,5vw,60px) 66px}
+h1{font-size:clamp(27px,5vw,39px);line-height:1.22;margin:22px 0}
+h2{color:var(--green);border-top:1px solid var(--line);padding-top:20px;margin-top:38px;line-height:1.4}
+h3{font-size:19px;line-height:1.5}a{color:var(--green);text-underline-offset:3px}img{display:block;max-width:100%;height:auto}
+table{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.55}th,td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eff4ef}
+p,td,li{overflow-wrap:anywhere}pre{padding:14px;overflow:auto;background:#f4f6f3;border-radius:6px}code{font-size:.92em}
+footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:.88rem;color:#465b51}
+.tablewrap{overflow:auto} .tablewrap table{min-width:530px}
+@media print{body,main{background:white}main{padding:0;max-width:none}h2,h3{break-after:avoid}}
+</style></head>
+<body><main><h1>高露洁消费者问卷研究复现</h1>
+<p>2026-11-29 · Benjamin F. Maier 等，arXiv:2510.08338v3</p>
+<p><strong>从论文公开的逐概念分布重算，GPT-4o 语义相似度评分（SSR）与真人的跨概念相关为 0.724259，五档分布相似度为 0.882915，与表 1 的 0.724 和 0.88 吻合。最常被引用的 90.2% 仍缺一层逐人数据才能验证。</strong> 我们也用 DeepSeek 对图 5 的公开沐浴露概念跑了 48 个有效模型回答，保存了提示、输出和评分所用向量。<a href="../%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/%E9%AB%98%E9%9C%B2%E6%B4%81%E4%B8%8EPyMC-SSR%E8%AE%BA%E6%96%87-v3.pdf">论文 PDF（28 页）</a> · <a href="https://arxiv.org/abs/2510.08338v3">arXiv 版本页</a> · <a href="https://arxiv.org/html/2510.08338v3#A5.T1">作者结果表</a></p>
+<h2>一　哪些数字能从原图重新算出来</h2>
+<p>作者发表了 57 项调查的概念级图形。附录图 9–12、17–20 逐项标出了调查编号、真人在 1–5 档的比例和相应的模型分布。我们从 PDF 的矢量绘图路径提取这些数值，用各面板的纵轴刻度检验比例尺，核对同一调查在不同图中出现的真人分布。得到 <strong>57 项调查 × 12 种条件，共 684 条概念级记录</strong>。每条有五档真人比例和五档模型比例。没有将这些记录扩写成原始受访者答卷。<a href="%E5%8E%9F%E4%BB%B6/arXiv-2510.08338v3-source.tar.gz">作者源包</a> · <a href="%E5%88%86%E5%B8%83%E9%87%8D%E7%AE%97/%E4%BA%94%E6%A1%A3%E5%88%86%E5%B8%83.csv">还原的五档分布 CSV</a></p>
+<p>下表列出“完整可用画像、概念图卡、生成温度 0.5”的六组主结果。R 为 57 对真人与模型均分的 Pearson 相关；K 对每个概念计算 1 减去五档累积分布的最大差，再在 57 项上等权平均。</p>
+<div class='tablewrap'><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>评分方式</th>
+<th style="text-align:right">重算 R</th>
+<th style="text-align:right">论文 R</th>
+<th style="text-align:right">重算 K</th>
+<th style="text-align:right">论文 K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-4o</td>
+<td>DLR · 直接给分</td>
+<td style="text-align:right">0.660510</td>
+<td style="text-align:right">0.661</td>
+<td style="text-align:right">0.255541</td>
+<td style="text-align:right">0.26</td>
+</tr>
+<tr>
+<td>GPT-4o</td>
+<td>FLR · 把自由回答判为整数</td>
+<td style="text-align:right">0.687036</td>
+<td style="text-align:right">0.687</td>
+<td style="text-align:right">0.716331</td>
+<td style="text-align:right">0.72</td>
+</tr>
+<tr>
+<td><strong>GPT-4o</strong></td>
+<td><strong>SSR · 把自由回答映射为五档概率</strong></td>
+<td style="text-align:right"><strong>0.724259</strong></td>
+<td style="text-align:right"><strong>0.724</strong></td>
+<td style="text-align:right"><strong>0.882915</strong></td>
+<td style="text-align:right"><strong>0.88</strong></td>
+</tr>
+<tr>
+<td>Gemini 2.0 Flash</td>
+<td>DLR</td>
+<td style="text-align:right">0.640048</td>
+<td style="text-align:right">0.640</td>
+<td style="text-align:right">0.391989</td>
+<td style="text-align:right">0.39</td>
+</tr>
+<tr>
+<td>Gemini 2.0 Flash</td>
+<td>FLR</td>
+<td style="text-align:right">0.736015</td>
+<td style="text-align:right">0.736</td>
+<td style="text-align:right">0.591097</td>
+<td style="text-align:right">0.59</td>
+</tr>
+<tr>
+<td>Gemini 2.0 Flash</td>
+<td>SSR</td>
+<td style="text-align:right">0.719655</td>
+<td style="text-align:right">0.720</td>
+<td style="text-align:right">0.795689</td>
+<td style="text-align:right">0.80</td>
+</tr>
+</tbody>
+</table></div>
+<p>合并主实验、纯文本画像对照和无画像图卡实验后，表 1 的 33 个方法条件里有 <strong>21 个能明确对应原图，每个可核对 5 个数值，共 105 个全部吻合刊载精度</strong>。五项是 R、K、五档分布的余弦相似度、模拟概念均分及其跨概念总体标准差。最初核对的 12 组主条件贡献其中 60 个。另有 1 个条件的 5 个数值匹配，但图注和表格的锚组标签冲突；其余 11 个条件只能从表内读取。这 105 个数值均不含拆半达成率。程序直接解析作者的 TeX 表格并逐项列出原值、重算值及刊载精度。<a href="%E5%88%86%E5%B8%83%E9%87%8D%E7%AE%97/%E8%A1%A81%E7%8B%AC%E7%AB%8B%E6%A0%B8%E5%AF%B9.json">表 1 逐项对照</a></p>
+<p>第二条独立提取路径从作者散点图的点位直接算 R，与从五档分布计算的结果在末位仅有数字化误差。它们共同验证的是“作者画出的调查分布可以得到表中相应结果”。这些数字没有重新招募真人或重新调用原来的 GPT-4o、Gemini。<a href="%E5%88%86%E5%B8%83%E9%87%8D%E7%AE%97/%E9%87%8D%E7%AE%97%E6%8C%87%E6%A0%87.json">完整重算结果</a> · <a href="%E5%9B%BE%E8%A1%A8%E9%87%8D%E7%AE%97/%E8%AF%B4%E6%98%8E.md">散点坐标与误差</a></p>
+<p><img src="%E5%88%86%E5%B8%83%E9%87%8D%E7%AE%97/57%E4%B8%AA%E6%A6%82%E5%BF%B5-%E5%9D%87%E5%88%86%E5%AF%B9%E7%85%A7.png" alt="每个点代表一个新品概念。横轴是真人平均购买意愿，纵轴是模型平均购买意愿。" /></p>
+<p>57 个概念的真人平均意愿整体为 <strong>4.0221 分</strong>。同一条件下，GPT-4o 直接给分时整体为 <strong>2.9648 分</strong>，SSR 为 <strong>3.7650 分</strong>。相对吸引力与绝对意愿仍是两个不同的评价对象。真人概念均分的总体标准差为 <strong>0.2116</strong>，样本标准差为 <strong>0.2135</strong>；按一位小数均为 0.2，与论文附录 A.3 的写法一致，正文 3.1 写作 0.1。<a href="https://arxiv.org/html/2510.08338v3#A1.SS3">论文方法</a></p>
+<p><strong>如果任务是从 57 个概念选 10 个，结果怎样？</strong> 我们另做了一次名单对照：分别取真人与模型平均购买意愿最高的 10 个概念。GPT-4o SSR 选中的 10 个与真人名单重合 <strong>4 个</strong>，Gemini SSR 重合 <strong>6 个</strong>。三份名单第 10 与第 11 名均无并列。这是本次对已发表样本的事后分析，10 为自选名额；真人概念评分本身有抽样误差。这一口径比相关系数更直接地回答了“如果研究员只能挑十个去做下一轮，实际会挑中几个”。<a href="%E5%88%86%E5%B8%83%E9%87%8D%E7%AE%97/%E9%87%8D%E7%AE%97%E6%8C%87%E6%A0%87.json">逐项名单及边界分差</a></p>
+<h3>换画像、换问法后，哪些结论还成立</h3>
+<div class='tablewrap'><table>
+<thead>
+<tr>
+<th>从附录另行重算的实验</th>
+<th>观察结果</th>
+<th>能读出的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图 23–28，仅给概念文本，移除人口画像</td>
+<td>GPT-4o 的 SSR 从 R=0.675、K=0.840 变为 R=0.408、K=0.911。Gemini 从 R=0.583、K=0.799 变为 R=0.481、K=0.906。</td>
+<td>两个模型的分布都变得更像真人，但区分概念相对吸引力的表现变差。这组结论可由图示数据独立核对。<a href="%E5%9B%BE%E8%A1%A8%E9%87%8D%E7%AE%97/%E6%96%87%E6%9C%AC%E6%B6%88%E8%9E%8D/%E8%AF%B4%E6%98%8E.md">8 个条件的消融复算</a></td>
+</tr>
+<tr>
+<td>图 29–31，Gemini 看图卡、无人设</td>
+<td>图 30–31 的五档分布给出 R=0.14308、K=0.91293、模型均分 3.9404。它们与表 1 的六套锚句平均行吻合；图注却标为最佳第 4 套，表中该套 R=0.414、均分 4.09。</td>
+<td>公开结果存在标注冲突。可以报告恢复的数值，究竟画了哪次运行还要作者确认。附录 D 的 LightGBM 基线也缺逐人输入、标签及原测试折，未重新训练。<a href="%E6%89%A9%E5%B1%95%E5%AE%9E%E9%AA%8C/%E6%97%A0%E7%94%BB%E5%83%8F%E5%9B%BE%E5%8D%A1/%E7%BB%93%E6%9E%9C.json">无画像图卡复算</a></td>
+</tr>
+<tr>
+<td>图 33–35，问“这个概念对你有多相关”</td>
+<td>Gemini 的 SSR 为 R=0.66167、K=0.80544，FLR 为 R=0.69698、K=0.62458。该题的 SSR 用另写的三套锚句。</td>
+<td>在另一道真实问卷题上，SSR 更接近五档分布；按概念均分相关，FLR 较高。论文另报的 82% 与 91% 属于拆半达成率。<a href="%E6%89%A9%E5%B1%95%E5%AE%9E%E9%AA%8C/%E6%A6%82%E5%BF%B5%E7%9B%B8%E5%85%B3%E6%80%A7/%E9%87%8D%E7%AE%97%E4%B8%8E%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.json">相关性题交叉验证</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>二　为什么 90.2% 还不能独立重算</h2>
+<p>论文把每项调查的真人随机分成两半，从模拟群体另抽同样人数。一次拆半产生两个跨概念相关，一个是“真人半组对模拟半组”，另一个是“真人两半之间”。分别对 2,000 次拆半取均值，再计算两者之比，就是相对真人拆半的相关达成率 ρ。全样本 R=0.724259 不能直接充当分子。<a href="https://arxiv.org/html/2510.08338v3#A1.SS3">论文公式 6</a></p>
+<p><strong>分母可在购买意愿题的公开约束下估计。</strong> 以论文给出的每项 150–400 人、合计 9,300 人，以及图示真人五档比例为约束，得到五套相容的逐概念整数人数配置。对每套独立模拟 10 万次拆半，真人两半的平均相关约 <strong>0.7422–0.7428</strong>。这是从公开约束得出的敏感性分析，原作者的逐项人数和随机拆分没有随论文发布。<a href="%E5%9B%BE%E8%A1%A8%E9%87%8D%E7%AE%97/%E7%9C%9F%E4%BA%BA%E6%8B%86%E5%8D%8A%E6%95%8F%E6%84%9F%E6%80%A7.json">人数配置与拆半结果</a></p>
+<p>这五套配置只适用于<strong>购买意愿题</strong>。论文称相关性题也问了同批真人，但在等权整数答卷的解释下，调查 921712 和 921716 的相关性五档比例分别至少需要 300 份有效回答，而五套购买意愿配置都给这两项分配了 150 人。即使允许两题有不同的缺答数，两题合并约束的总人数下限也是 9,350。还需原始逐题有效样本数、是否加权及汇总口径来解释这项差异；据此不能断定论文哪一项记录有误。<a href="%E6%89%A9%E5%B1%95%E5%AE%9E%E9%AA%8C/%E6%A6%82%E5%BF%B5%E7%9B%B8%E5%85%B3%E6%80%A7/%E4%B8%A4%E9%A2%98%E6%95%B4%E6%95%B0%E4%BA%BA%E6%95%B0%E6%A0%B8%E6%9F%A5.json">两题人数约束逐项核查</a> · <a href="https://arxiv.org/html/2510.08338v3#S4.SS4">第 4.4 节</a></p>
+<p><strong>分子仍取决于各模拟受访者之间的差异。</strong> 为检验这个缺口是否真的重要，固定同一套人数和全部 57 个概念的公开分布，构造两种逐人软评分情况。一种让每位模拟受访者具有该概念的平均分布；另一种将相同的五档概率尽量分到不同受访者，使个体偏好更集中。两者汇总后，各概念五档分布的差小于 2×10⁻¹⁶，全样本 R 都是 0.724259。每种运行 10 万次独立拆半，ρ 分别为 <strong>90.99% 和 87.19%</strong>。这两个值是证明信息缺失的构造例子，不代表置信区间，也不代表理论上下界。它们说明，仅凭发表的概念级图表无法判定原实验的 90.2%。<a href="%E5%9B%BE%E8%A1%A8%E9%87%8D%E7%AE%97/%E5%90%8C%E5%88%86%E5%B8%83%E4%B8%8D%E5%90%8C%E8%BE%BE%E6%88%90%E7%8E%87.json">构造与完整结果</a></p>
+<p><strong>最少还需要什么。</strong> 若只核算 ρ，作者可仅提供每项调查的真人各档整数人数，以及逐位模拟受访者在重复回答与锚句平均后的意愿期望分，保留调查编号即可，不需要姓名或联系方式。若要逐轮一致，还需要原随机拆分、或对应算法、数据顺序与随机种子。若要从“展示概念卡”起独立重跑原模型，则还需要 57 张原始概念卡、对应的去标识画像、完整锚句与提示、可用的等价模型快照。现有公共材料中查到的是预印本、各版图表及通用评分库。<a href="https://arxiv.org/src/2510.08338v3">作者源包入口</a> · <a href="https://github.com/pymc-labs/semantic-similarity-rating">官方代码</a></p>
+<p>截至 2026-11-29，论文 DOI 的 DataCite 记录未列关联数据条目；作者在 2026-06-04 发布的 v1.1.0 更新了评分软件，该次发布没有额外数据附件。我们尚未找到上述逐人输入的公开下载或申请入口。<a href="https://api.datacite.org/dois/10.48550%2FarXiv.2510.08338">论文 DOI 登记</a> · <a href="https://github.com/pymc-labs/semantic-similarity-rating/releases/tag/v1.1.0">软件发布记录</a></p>
+<h2>三　DeepSeek 对示例概念给出了什么回答</h2>
+<p>作者只公开了与真实刺激相似的图 5，一款名为 <strong>AURAFOAM</strong> 的概念沐浴露。我们将该图的英文产品文案转写成文本，给 <strong>8 个自拟美国消费者画像</strong>各问两次。共取得 16 个自由回答、16 个直接整数评分，并用新会话给同一批自由回答判定 16 个整数。生成模型为 <code>DeepSeek-V4.1-Flash-1017</code>，嵌入使用本机 Qwen3-Embedding-8B，六套英文锚句由本次实验编写。原论文的分档嵌入模型为 <code>text-embedding-3-small</code>。<a href="%E5%85%AC%E5%BC%80%E6%A6%82%E5%BF%B5%E5%AE%9E%E9%AA%8C/experiment.json">概念卡、全部提示与锚句</a> · <a href="%E5%85%AC%E5%BC%80%E6%A6%82%E5%BF%B5%E5%AE%9E%E9%AA%8C/observed/raw.jsonl">48 个有效模型回答</a></p>
+<div class='tablewrap'><table>
+<thead>
+<tr>
+<th>处理同一概念的方式</th>
+<th>得到的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接打分 DLR</td>
+<td>16 次中 13 次给 3 分。均分 <strong>3.0625</strong>。</td>
+</tr>
+<tr>
+<td>自由回答后判为整数 FLR</td>
+<td>2、3、4 分分别出现 6、8、2 次。均分 <strong>2.7500</strong>。</td>
+</tr>
+<tr>
+<td>自由回答映射为五档分布 SSR</td>
+<td>1–5 档平均权重为 <strong>1.85%、23.01%、32.87%、29.08%、13.19%</strong>。期望均分 <strong>3.2877</strong>。</td>
+</tr>
+</tbody>
+</table></div>
+<p>在这一小批回答上，换一套锚句即可使单套 SSR 均分从 <strong>3.12</strong> 变到 <strong>3.76</strong>。直接评分集中在中间档的现象也出现了。由于只有一个概念，且没有对应的真人问卷，本场实验没有可报告的人机相关、分布相似度或购买预测准确率。已保存实际输出和 46 个嵌入向量，离线重放得到相同结果。4 个首轮请求未取得有效评分，单独补齐；失败记录与成功数分开保存。<a href="%E5%85%AC%E5%BC%80%E6%A6%82%E5%BF%B5%E5%AE%9E%E9%AA%8C/%E5%AE%9E%E9%AA%8C%E8%AF%B4%E6%98%8E.md">实验详报与重跑方法</a> · <a href="%E5%85%AC%E5%BC%80%E6%A6%82%E5%BF%B5%E5%AE%9E%E9%AA%8C/observed/summary.json">机器可读结果</a></p>
+<h2>四　如何在本机重跑</h2>
+<p>在项目顶层目录运行以下命令。</p>
+<pre><code class="language-bash">bash 论文复现/复跑.sh
+</code></pre>
+<p>这个入口从随包源图重新读取坐标，恢复直方图，重新抽样，并用保存的 DeepSeek 回答和嵌入重算本地实验。结束时自动核对表 1 中归属明确的 105 个数值。首次运行需要 uv 下载依赖；日常复跑无需模型密钥。本次也实际运行了官方固定版本的原测试，<strong>28 项全部通过</strong>。用真实 MiniLM 向量交叉检查，本地评分器与官方库所得五档概率最大绝对差为 <strong>3.89×10⁻¹⁶</strong>。这项检查验证评分实现；完全等相似的退化输入，两种实现的异常处理有差异。<a href="%E5%AE%98%E6%96%B9%E5%AE%9E%E7%8E%B0/%E6%A0%B8%E9%AA%8C%E8%AF%B4%E6%98%8E.md">官方接口与测试核验</a> · <a href="%E5%8E%9F%E4%BB%B6/semantic-similarity-rating-v1.1.0.tar.gz">固定提交的作者代码原件</a></p>
+<h3>拿到逐人评分后如何复核 90.2%</h3>
+<p>论文列 Benjamin F. Maier 为通讯作者，公开邮箱为 <code>ben.maier@pymc-labs.com</code>。如只能取得作者已有的中间结果，每轮的两项跨概念相关系数（真人半组对模拟半组、真人半组对另一真人半组，共 2,000 对）就足以复核式 6 的最终汇总。要验证两项相关本身及概念内抽样，则仍需下述数据。<a href="https://arxiv.org/html/2510.08338v3">论文作者及联系信息</a></p>
+<p>要复核表 1 的 90.2% 那一行，请取 GPT-4o、图卡、完整可用画像、温度 0.5、六套锚句平均这一条件。一项调查写一行 JSONL，全体 57 项使用同一设定。<code>concept_id</code> 是调查编号，<code>human_counts</code> 是真人打 1 至 5 分的五个整数人数，<code>synthetic_means</code> 中每个数是一位模拟受访者在两次回答、六套锚句平均后的期望评分。每人保留一次即可，两个群体按调查编号对应，无需个人身份关联。以下一行仅说明格式。</p>
+<pre><code class="language-json">{&quot;concept_id&quot;:&quot;example&quot;,&quot;human_counts&quot;:[0,1,0,2,1],&quot;synthetic_means&quot;:[2.75,3.625,4.0,4.25]}
+</code></pre>
+<p>将作者提供的数据保存为 <code>逐人评分.jsonl</code>，在资料包顶层运行下列命令。输出保留两种拆半相关的均值、二者之比及蒙特卡洛标准误。标准误衡量随机拆分次数带来的计算波动；这个量不能代替受访者抽样误差。若实际有奇数人，需另向作者确认如何分半，本实现随机轮空一人。</p>
+<pre><code class="language-bash">uv run --script 复现评估.py --split-input 逐人评分.jsonl --iterations 2000 --seed 42
+</code></pre>
+<p>我们对这个入口做了两项独立核验。一个四概念算例可穷举所有 256 种联合拆分，精确的 ρ 为 1.14308，程序用两万轮估得 1.14269，蒙特卡洛标准误为 0.00204。再用上文“同一概念内所有模拟个体相同”的 57 概念构造测试，2,000 轮估得 90.94%，标准误约 0.15 个百分点，独立实现的 10 万轮估得 90.99%。两组都是计算核验用的构造数据。</p>
+<h2>两项计算核验</h2>
+<p>同一批 16 条自由回答和 46 个向量按论文公式与官方评分库分别计算，默认温度与 ε 下两边的群体均分同为 3.287672。以五档边际相同的两种逐人分布重新拆半，20,000 轮得到的 ρ 分别为 90.96% 和 87.17%。<a href="%E5%85%AC%E5%BC%8F%E5%AE%A1%E8%AE%A1/%E8%AF%B4%E6%98%8E.md">评分公式核验</a> · <a href="%E6%8B%86%E5%8D%8A%E7%9F%A9%E6%A0%A1%E9%AA%8C/%E8%AF%B4%E6%98%8E.md">拆半二阶矩核验</a></p>
+<footer>本项目原创内容的使用条款见 <a href="../LICENSE">权利声明</a>。论文、图表和上游软件的许可见 <a href="../THIRD_PARTY_NOTICES.md">第三方材料说明</a>。</footer></main></body></html>

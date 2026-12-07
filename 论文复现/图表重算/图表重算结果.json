@@ -1,0 +1,540 @@
+{
+  "source": "https://arxiv.org/src/2510.08338v3",
+  "sha256": "5140e87d137080fb3dde42429852c635a42ac3e6cb2e272c68c4096a73a106e3",
+  "human_concept_means": {
+    "n_concepts": 57,
+    "grand_mean": 4.022076023392765,
+    "population_sd": 0.21163967703371817,
+    "sample_sd": 0.2135209556047043
+  },
+  "panels": [
+    {
+      "figure": 2,
+      "panel": 1,
+      "model": "GPT-4o",
+      "condition": "DLR-image",
+      "n_markers": 57,
+      "r": 0.6605114891707126,
+      "pdf_r": 0.6605114891707127,
+      "synthetic_mean": 2.96480994124193,
+      "outside_axis": 0,
+      "coincident_pairs": 0,
+      "pairs_with_centers_within_6pt": 23,
+      "clip": [
+        31.705,
+        245.6095238095,
+        194.9525,
+        193.5904761905
+      ],
+      "x_axis": {
+        "slope": 0.0064118182634231415,
+        "intercept": 3.046713301958169,
+        "max_tick_residual": 0.0,
+        "n_ticks": 6
+      },
+      "y_axis": {
+        "slope": 0.003099326020342236,
+        "intercept": 1.8387760116443095,
+        "max_tick_residual": 1.1069021255138978e-09,
+        "n_ticks": 7
+      }
+    },
+    {
+      "figure": 2,
+      "panel": 2,
+      "model": "GPT-4o",
+      "condition": "FLR-image",
+      "n_markers": 57,
+      "r": 0.6870365971377631,
+      "pdf_r": 0.6870365971377631,
+      "synthetic_mean": 3.6746783629794644,
+      "outside_axis": 0,
+      "coincident_pairs": 0,
+      "pairs_with_centers_within_6pt": 22,
+      "clip": [
+        268.105,
+        245.6095238095,
+        194.9525,
+        193.5904761905
+      ],
+      "x_axis": {
+        "slope": 0.006411818263423142,
+        "intercept": 1.5309594644849382,
+        "max_tick_residual": 0.0,
+        "n_ticks": 6
+      },
+      "y_axis": {
+        "slope": 0.018079401775323644,
+        "intercept": -2.940473259722145,
+        "max_tick_residual": 7.102622490151589e-09,
+        "n_ticks": 8
+      }
+    },
+    {
+      "figure": 2,
+      "panel": 3,
+      "model": "GPT-4o",
+      "condition": "SSR-image",
+      "n_markers": 57,
+      "r": 0.7242586282428315,
+      "pdf_r": 0.7242586282428317,
+      "synthetic_mean": 3.7650008976717615,
+      "outside_axis": 0,
+      "coincident_pairs": 0,
+      "pairs_with_centers_within_6pt": 19,
+      "clip": [
+        504.505,
+        245.6095238095,
+        194.9525,
+        193.5904761905
+      ],
+      "x_axis": {
+        "slope": 0.006411818263423142,
+        "intercept": 0.0152056270117078,
+        "max_tick_residual": 4.440892098500626e-16,
+        "n_ticks": 6
+      },
+      "y_axis": {
+        "slope": 0.00826486939367823,
+        "intercept": 0.5700693641331593,
+        "max_tick_residual": 2.2957968859316225e-09,
+        "n_ticks": 9
+      }
+    },
+    {
+      "figure": 6,
+      "panel": 1,
+      "model": "Gemini-2.0-Flash",
+      "condition": "DLR-image",
+      "n_markers": 57,
+      "r": 0.6400481372659877,
+      "pdf_r": 0.6400481372659876,
+      "synthetic_mean": 3.165555554370192,
+      "outside_axis": 0,
+      "coincident_pairs": 1,
+      "pairs_with_centers_within_6pt": 38,
+      "clip": [
+        31.705,
+        245.6095238095,
+        191.2325,
+        193.5904761905
+      ],
+      "x_axis": {
+        "slope": 0.006536545827722799,
+        "intercept": 3.0427588145320486,
+        "max_tick_residual": 0.0,
+        "n_ticks": 6
+      },
+      "y_axis": {
+        "slope": 0.012913858408563066,
+        "intercept": -1.1717666148857342,
+        "max_tick_residual": 4.796576469345837e-09,
+        "n_ticks": 6
+      }
+    },
+    {
+      "figure": 6,
+      "panel": 2,
+      "model": "Gemini-2.0-Flash",
+      "condition": "FLR-image",
+      "n_markers": 57,
+      "r": 0.7360161511757316,
+      "pdf_r": 0.7360161511757315,
+      "synthetic_mean": 3.3288304098694286,
+      "outside_axis": 0,
+      "coincident_pairs": 1,
+      "pairs_with_centers_within_6pt": 25,
+      "clip": [
+        269.965,
+        245.6095238095,
+        191.2325,
+        193.5904761905
+      ],
+      "x_axis": {
+        "slope": 0.006536545827722797,
+        "intercept": 1.4853614056188151,
+        "max_tick_residual": 0.0,
+        "n_ticks": 6
+      },
+      "y_axis": {
+        "slope": 0.018079401775323644,
+        "intercept": -2.940473259722145,
+        "max_tick_residual": 7.102622490151589e-09,
+        "n_ticks": 8
+      }
+    },
+    {
+      "figure": 6,
+      "panel": 3,
+      "model": "Gemini-2.0-Flash",
+      "condition": "SSR-image",
+      "n_markers": 57,
+      "r": 0.7196551265480946,
+      "pdf_r": 0.7196551265480946,
+      "synthetic_mean": 3.511260317142107,
+      "outside_axis": 0,
+      "coincident_pairs": 0,
+      "pairs_with_centers_within_6pt": 19,
+      "clip": [
+        508.225,
+        245.6095238095,
+        191.2325,
+        193.5904761905
+      ],
+      "x_axis": {
+        "slope": 0.0065365458277227995,
+        "intercept": -0.0720360032944205,
+        "max_tick_residual": 8.881784197001252e-16,
+        "n_ticks": 6
+      },
+      "y_axis": {
+        "slope": 0.010331086742097787,
+        "intercept": -0.28741329483355127,
+        "max_tick_residual": 2.8697466625260404e-09,
+        "n_ticks": 9
+      }
+    },
+    {
+      "figure": 13,
+      "panel": 1,
+      "model": "GPT-4o",
+      "condition": "DLR-text",
+      "n_markers": 57,
+      "r": 0.7195209149430687,
+      "pdf_r": 0.7195209149430686,
+      "synthetic_mean": 2.962894736842067,
+      "outside_axis": 0,
+      "coincident_pairs": 0,
+      "pairs_with_centers_within_6pt": 61,
+      "clip": [
+        45.83,
+        198.692,
+        120.445,
+        110.812
+      ],
+      "x_axis": {
+        "slope": 0.012453817074259924,
+        "intercept": 2.4292415647320493,
+        "max_tick_residual": 3.736145171018279e-09,
+        "n_ticks": 4
+      },
+      "y_axis": {
+        "slope": 0.022560733494567373,
+        "intercept": -2.98263725950258,
+        "max_tick_residual": 8.881784197001252e-16,
+        "n_ticks": 6
+      }
+    },
+    {
+      "figure": 13,
+      "panel": 2,
+      "model": "GPT-4o",
+      "condition": "DLR-image",
+      "n_markers": 57,
+      "r": 0.6605114891711958,
+      "pdf_r": 0.6605114891711957,
+      "synthetic_mean": 2.9648099414031734,
+      "outside_axis": 0,
+      "coincident_pairs": 0,
+      "pairs_with_centers_within_6pt": 60,
+      "clip": [
+        218.99,
+        198.692,
+        120.445,
+        110.812
+      ],
+      "x_axis": {
+        "slope": 0.012453817074259924,
+        "intercept": 0.2727386001532013,
+        "max_tick_residual": 3.736145615107489e-09,
+        "n_ticks": 4
+      },
+      "y_axis": {
+        "slope": 0.0054145760289236265,
+        "intercept": 1.524167060202564,
+        "max_tick_residual": 1.6243726363995847e-09,
+        "n_ticks": 4
+      }
+    },
+    {
+      "figure": 15,
+      "panel": 1,
+      "model": "Gemini-2.0-Flash",
+      "condition": "DLR-text",
+      "n_markers": 57,
+      "r": 0.5410244690833115,
+      "pdf_r": 0.5410244690833116,
+      "synthetic_mean": 3.2823684210485777,
+      "outside_axis": 0,
+      "coincident_pairs": 0,
+      "pairs_with_centers_within_6pt": 78,
+      "clip": [
+        37.46,
+        198.692,
+        124.63,
+        110.812
+      ],
+      "x_axis": {
+        "slope": 0.012035625432021784,
+        "intercept": 2.5491454725200264,
+        "max_tick_residual": 3.610687748789587e-09,
+        "n_ticks": 4
+      },
+      "y_axis": {
+        "slope": 0.0360971735913078,
+        "intercept": -6.1722196152041295,
+        "max_tick_residual": 1.7763568394002505e-15,
+        "n_ticks": 5
+      }
+    },
+    {
+      "figure": 15,
+      "panel": 2,
+      "model": "Gemini-2.0-Flash",
+      "condition": "DLR-image",
+      "n_markers": 57,
+      "r": 0.6400481372650191,
+      "pdf_r": 0.6400481372650191,
+      "synthetic_mean": 3.1655555555544215,
+      "outside_axis": 0,
+      "coincident_pairs": 1,
+      "pairs_with_centers_within_6pt": 99,
+      "clip": [
+        214.805,
+        198.692,
+        124.63,
+        110.812
+      ],
+      "x_axis": {
+        "slope": 0.012035625432021786,
+        "intercept": 0.41468748027812286,
+        "max_tick_residual": 3.610687748789587e-09,
+        "n_ticks": 4
+      },
+      "y_axis": {
+        "slope": 0.022560733494567373,
+        "intercept": -2.48263725950258,
+        "max_tick_residual": 8.881784197001252e-16,
+        "n_ticks": 6
+      }
+    },
+    {
+      "figure": 21,
+      "panel": 1,
+      "model": "GPT-4o",
+      "condition": "SSR-image",
+      "n_markers": 57,
+      "r": 0.7242586282432899,
+      "pdf_r": 0.7242586282432897,
+      "synthetic_mean": 3.7650008962592354,
+      "outside_axis": 0,
+      "coincident_pairs": 0,
+      "pairs_with_centers_within_6pt": 104,
+      "clip": [
+        45.83,
+        192.572,
+        124.63,
+        104.692
+      ],
+      "x_axis": {
+        "slope": 0.012035625432021782,
+        "intercept": 2.448407287654004,
+        "max_tick_residual": 3.610687748789587e-09,
+        "n_ticks": 4
+      },
+      "y_axis": {
+        "slope": 0.019103656439842586,
+        "intercept": -1.178829327933367,
+        "max_tick_residual": 8.881784197001252e-16,
+        "n_ticks": 5
+      }
+    },
+    {
+      "figure": 21,
+      "panel": 2,
+      "model": "GPT-4o",
+      "condition": "FLR-image",
+      "n_markers": 57,
+      "r": 0.6870365971379822,
+      "pdf_r": 0.6870365971379823,
+      "synthetic_mean": 3.6746783625815653,
+      "outside_axis": 0,
+      "coincident_pairs": 0,
+      "pairs_with_centers_within_6pt": 78,
+      "clip": [
+        214.805,
+        192.572,
+        124.63,
+        104.692
+      ],
+      "x_axis": {
+        "slope": 0.012035625432021786,
+        "intercept": 0.41468748027812286,
+        "max_tick_residual": 3.610687748789587e-09,
+        "n_ticks": 4
+      },
+      "y_axis": {
+        "slope": 0.03820731287968517,
+        "intercept": -6.357658655866734,
+        "max_tick_residual": 1.7763568394002505e-15,
+        "n_ticks": 5
+      }
+    },
+    {
+      "figure": 22,
+      "panel": 1,
+      "model": "Gemini-2.0-Flash",
+      "condition": "SSR-image",
+      "n_markers": 57,
+      "r": 0.7196551265486081,
+      "pdf_r": 0.7196551265486084,
+      "synthetic_mean": 3.5112603155760533,
+      "outside_axis": 0,
+      "coincident_pairs": 0,
+      "pairs_with_centers_within_6pt": 70,
+      "clip": [
+        45.83,
+        192.32,
+        124.63,
+        104.44
+      ],
+      "x_axis": {
+        "slope": 0.012035625432021782,
+        "intercept": 2.448407287654004,
+        "max_tick_residual": 3.610687748789587e-09,
+        "n_ticks": 4
+      },
+      "y_axis": {
+        "slope": 0.023937188816545385,
+        "intercept": -2.603600153198008,
+        "max_tick_residual": 8.881784197001252e-16,
+        "n_ticks": 6
+      }
+    },
+    {
+      "figure": 22,
+      "panel": 2,
+      "model": "Gemini-2.0-Flash",
+      "condition": "FLR-image",
+      "n_markers": 57,
+      "r": 0.7360161511753164,
+      "pdf_r": 0.7360161511753165,
+      "synthetic_mean": 3.3288304093543495,
+      "outside_axis": 0,
+      "coincident_pairs": 1,
+      "pairs_with_centers_within_6pt": 74,
+      "clip": [
+        214.805,
+        192.32,
+        124.63,
+        104.44
+      ],
+      "x_axis": {
+        "slope": 0.012035625432021786,
+        "intercept": 0.41468748027812286,
+        "max_tick_residual": 3.610687748789587e-09,
+        "n_ticks": 4
+      },
+      "y_axis": {
+        "slope": 0.03829950210647262,
+        "intercept": -6.365760245116816,
+        "max_tick_residual": 1.7763568394002505e-15,
+        "n_ticks": 5
+      }
+    }
+  ],
+  "checks": [
+    {
+      "model": "GPT-4o",
+      "condition": "DLR-image",
+      "figures": [
+        2,
+        13
+      ],
+      "r": 0.6605114891707126,
+      "max_abs_score_difference_between_scatter_figures": 1.1349703399332611e-09,
+      "histogram_n": 57,
+      "histogram_r": 0.6605114941041103,
+      "histogram_mean_ks_similarity": 0.25554093516121495,
+      "max_abs_scatter_vs_histogram_score_difference": 3.8152874637376044e-08
+    },
+    {
+      "model": "GPT-4o",
+      "condition": "DLR-text",
+      "figures": [
+        13
+      ],
+      "r": 0.7195209149430687,
+      "histogram_n": 57,
+      "histogram_r": 0.7195209107429291,
+      "histogram_mean_ks_similarity": 0.3567543855591534,
+      "max_abs_scatter_vs_histogram_score_difference": 3.785373703379946e-08
+    },
+    {
+      "model": "GPT-4o",
+      "condition": "FLR-image",
+      "figures": [
+        2,
+        21
+      ],
+      "r": 0.6870365971377631,
+      "max_abs_score_difference_between_scatter_figures": 1.096872814798644e-09
+    },
+    {
+      "model": "GPT-4o",
+      "condition": "SSR-image",
+      "figures": [
+        2,
+        21
+      ],
+      "r": 0.7242586282428315,
+      "max_abs_score_difference_between_scatter_figures": 1.698459151100451e-09
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "condition": "DLR-image",
+      "figures": [
+        6,
+        15
+      ],
+      "r": 0.6400481372659877,
+      "max_abs_score_difference_between_scatter_figures": 1.608698063648717e-09,
+      "histogram_n": 57,
+      "histogram_r": 0.6400481404305568,
+      "histogram_mean_ks_similarity": 0.3919883044391725,
+      "max_abs_scatter_vs_histogram_score_difference": 3.815288707187392e-08
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "condition": "DLR-text",
+      "figures": [
+        15
+      ],
+      "r": 0.5410244690833115,
+      "histogram_n": 57,
+      "histogram_r": 0.541024474592619,
+      "histogram_mean_ks_similarity": 0.4498684214638583,
+      "max_abs_scatter_vs_histogram_score_difference": 3.783863888884298e-08
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "condition": "FLR-image",
+      "figures": [
+        6,
+        22
+      ],
+      "r": 0.7360161511757316,
+      "max_abs_score_difference_between_scatter_figures": 1.0968808084044213e-09
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "condition": "SSR-image",
+      "figures": [
+        6,
+        22
+      ],
+      "r": 0.7196551265480946,
+      "max_abs_score_difference_between_scatter_figures": 2.0991288707250533e-09
+    }
+  ]
+}

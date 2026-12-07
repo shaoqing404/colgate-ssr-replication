@@ -1,0 +1,1602 @@
+{
+  "source_tex": "main_for_arxiv.tex / tab:model_metrics_all_experiments",
+  "source_sha256": "5140e87d137080fb3dde42429852c635a42ac3e6cb2e272c68c4096a73a106e3",
+  "input_CSV_sha256": {
+    "分布重算/五档分布.csv": "7cc09c6ff080eb8dc57aae0e802e6b834b96074aa8f60545077af0da82c3460a",
+    "图表重算/文本消融/文本刺激五档分布.csv": "59d0af5aafb0180218e2ee1e499130059b4149e0a6ddbaed7aba133981353f38",
+    "扩展实验/无画像图卡/五档与散点.csv": "c4f537b823875d07c44ae5386d9597e9b5740ffccf063af2c2e3b2dba9455952"
+  },
+  "table_physical_rows": 26,
+  "nonempty_method_conditions": 33,
+  "reconstructed_condition_candidates": 22,
+  "unique_survey_distribution_pairs": 1254,
+  "condition_status_counts": {
+    "verified_at_print_precision": 21,
+    "published_only": 11,
+    "ambiguous_figure_ownership": 1
+  },
+  "cell_counts": {
+    "all_comparison_candidates": {
+      "metric_values_compared": 110,
+      "match_print_precision": 110
+    },
+    "unambiguous_figure_conditions": {
+      "metric_values_compared": 105,
+      "match_print_precision": 105
+    },
+    "primary_12": {
+      "metric_values_compared": 60,
+      "match_print_precision": 60
+    }
+  },
+  "scope": "R, K, C (mean per-concept cosine), mean PI and population SD across 57 equally weighted synthetic concept means. Original TeX strings retain published precision. All rho values are transcribed only. Fig30–31 are compared with both candidate rows; no double counting.",
+  "rows": [
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 1.5,
+      "method": "DLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 1,
+        "rho_percent": "88.5",
+        "K": "0.37",
+        "R": "0.717",
+        "C": "0.39",
+        "mean_PI": "2.95",
+        "sd_PI": "0.44"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.7173078242980144,
+          "published": "0.717",
+          "rounded": "0.717",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0001921757019856
+        },
+        "K": {
+          "calculated": 0.36517580069968464,
+          "published": "0.37",
+          "rounded": "0.37",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00017580069968464
+        },
+        "C": {
+          "calculated": 0.38570186184984295,
+          "published": "0.39",
+          "rounded": "0.39",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00070186184984295
+        },
+        "mean_PI": {
+          "calculated": 2.9530696930134175,
+          "published": "2.95",
+          "rounded": "2.95",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0019303069865825
+        },
+        "sd_PI": {
+          "calculated": 0.44034094281106456,
+          "published": "0.44",
+          "rounded": "0.44",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00465905718893544
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "DLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 2,
+        "rho_percent": "89.6",
+        "K": "0.36",
+        "R": "0.720",
+        "C": "0.38",
+        "mean_PI": "2.96",
+        "sd_PI": "0.45"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.7195208496717298,
+          "published": "0.720",
+          "rounded": "0.720",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 2.08496717298e-05
+        },
+        "K": {
+          "calculated": 0.35675474032462684,
+          "published": "0.36",
+          "rounded": "0.36",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00175474032462684
+        },
+        "C": {
+          "calculated": 0.37769050038296875,
+          "published": "0.38",
+          "rounded": "0.38",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00269050038296875
+        },
+        "mean_PI": {
+          "calculated": 2.9628941120653316,
+          "published": "2.96",
+          "rounded": "2.96",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0021058879346684
+        },
+        "sd_PI": {
+          "calculated": 0.4525210938811421,
+          "published": "0.45",
+          "rounded": "0.45",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0024789061188579
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "image",
+      "temperature": 1.5,
+      "method": "DLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 3,
+        "rho_percent": "78.7",
+        "K": "0.29",
+        "R": "0.648",
+        "C": "0.29",
+        "mean_PI": "2.97",
+        "sd_PI": "0.16"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.6476851224443221,
+          "published": "0.648",
+          "rounded": "0.648",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0001851224443221
+        },
+        "K": {
+          "calculated": 0.2896640436970198,
+          "published": "0.29",
+          "rounded": "0.29",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0046640436970198
+        },
+        "C": {
+          "calculated": 0.2871492637187459,
+          "published": "0.29",
+          "rounded": "0.29",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0021492637187459
+        },
+        "mean_PI": {
+          "calculated": 2.9729088524216736,
+          "published": "2.97",
+          "rounded": "2.97",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0020911475783264
+        },
+        "sd_PI": {
+          "calculated": 0.15702666226696232,
+          "published": "0.16",
+          "rounded": "0.16",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00202666226696232
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "DLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 4,
+        "rho_percent": "81.7",
+        "K": "0.26",
+        "R": "0.661",
+        "C": "0.26",
+        "mean_PI": "2.96",
+        "sd_PI": "0.11"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.6605096291650826,
+          "published": "0.661",
+          "rounded": "0.661",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 9.6291650826e-06
+        },
+        "K": {
+          "calculated": 0.2555413362421866,
+          "published": "0.26",
+          "rounded": "0.26",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0005413362421866
+        },
+        "C": {
+          "calculated": 0.2576693369026352,
+          "published": "0.26",
+          "rounded": "0.26",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0026693369026352
+        },
+        "mean_PI": {
+          "calculated": 2.964809231149101,
+          "published": "2.96",
+          "rounded": "2.96",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.000190768850899
+        },
+        "sd_PI": {
+          "calculated": 0.10661934955879321,
+          "published": "0.11",
+          "rounded": "0.11",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00161934955879321
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 1.5,
+      "method": "DLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 5,
+        "rho_percent": "68.4",
+        "K": "0.46",
+        "R": "0.546",
+        "C": "0.48",
+        "mean_PI": "3.28",
+        "sd_PI": "0.50"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.5456614620762577,
+          "published": "0.546",
+          "rounded": "0.546",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0001614620762577
+        },
+        "K": {
+          "calculated": 0.45538049027681565,
+          "published": "0.46",
+          "rounded": "0.46",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00038049027681565
+        },
+        "C": {
+          "calculated": 0.47616755108942616,
+          "published": "0.48",
+          "rounded": "0.48",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00116755108942616
+        },
+        "mean_PI": {
+          "calculated": 3.280788843667313,
+          "published": "3.28",
+          "rounded": "3.28",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.004211156332687
+        },
+        "sd_PI": {
+          "calculated": 0.49912041702639304,
+          "published": "0.50",
+          "rounded": "0.50",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00412041702639304
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "DLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 6,
+        "rho_percent": "67.5",
+        "K": "0.45",
+        "R": "0.541",
+        "C": "0.47",
+        "mean_PI": "3.28",
+        "sd_PI": "0.50"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.5410239023331032,
+          "published": "0.541",
+          "rounded": "0.541",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0004760976668968
+        },
+        "K": {
+          "calculated": 0.44986881735016904,
+          "published": "0.45",
+          "rounded": "0.45",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00486881735016904
+        },
+        "C": {
+          "calculated": 0.47164966210547005,
+          "published": "0.47",
+          "rounded": "0.47",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00335033789452995
+        },
+        "mean_PI": {
+          "calculated": 3.28236774858085,
+          "published": "3.28",
+          "rounded": "3.28",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00263225141915
+        },
+        "sd_PI": {
+          "calculated": 0.5011768261354608,
+          "published": "0.50",
+          "rounded": "0.50",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0038231738645392
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "image",
+      "temperature": 1.5,
+      "method": "DLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 7,
+        "rho_percent": "82.5",
+        "K": "0.41",
+        "R": "0.660",
+        "C": "0.41",
+        "mean_PI": "3.17",
+        "sd_PI": "0.40"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.6595854718154355,
+          "published": "0.660",
+          "rounded": "0.660",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 8.54718154355e-05
+        },
+        "K": {
+          "calculated": 0.40628692572875647,
+          "published": "0.41",
+          "rounded": "0.41",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00128692572875647
+        },
+        "C": {
+          "calculated": 0.40849072212742293,
+          "published": "0.41",
+          "rounded": "0.41",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00349072212742293
+        },
+        "mean_PI": {
+          "calculated": 3.1749848152682043,
+          "published": "3.17",
+          "rounded": "3.17",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 1.51847317957e-05
+        },
+        "sd_PI": {
+          "calculated": 0.4032443973803676,
+          "published": "0.40",
+          "rounded": "0.40",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0017556026196324
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "DLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 8,
+        "rho_percent": "80.2",
+        "K": "0.39",
+        "R": "0.640",
+        "C": "0.40",
+        "mean_PI": "3.17",
+        "sd_PI": "0.40"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.6400478357173368,
+          "published": "0.640",
+          "rounded": "0.640",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0004521642826632
+        },
+        "K": {
+          "calculated": 0.39198864256595034,
+          "published": "0.39",
+          "rounded": "0.39",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00301135743404966
+        },
+        "C": {
+          "calculated": 0.3954794557512001,
+          "published": "0.40",
+          "rounded": "0.40",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0004794557512001
+        },
+        "mean_PI": {
+          "calculated": 3.165555192085184,
+          "published": "3.17",
+          "rounded": "3.17",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.000555192085184
+        },
+        "sd_PI": {
+          "calculated": 0.3973393875814861,
+          "published": "0.40",
+          "rounded": "0.40",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0023393875814861
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 1.5,
+      "method": "SSR",
+      "anchor": "4",
+      "published_tex": {
+        "source_row": 9,
+        "rho_percent": "85.0",
+        "K": "0.85",
+        "R": "0.691",
+        "C": "0.94",
+        "mean_PI": "3.75",
+        "sd_PI": "0.40"
+      },
+      "rho_status": "published_only",
+      "status": "published_only"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "4",
+      "published_tex": {
+        "source_row": 10,
+        "rho_percent": "83.1",
+        "K": "0.84",
+        "R": "0.680",
+        "C": "0.92",
+        "mean_PI": "3.71",
+        "sd_PI": "0.45"
+      },
+      "rho_status": "published_only",
+      "status": "published_only"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "avg.",
+      "published_tex": {
+        "source_row": 11,
+        "rho_percent": "82.5",
+        "K": "0.84",
+        "R": "0.675",
+        "C": "0.94",
+        "mean_PI": "3.63",
+        "sd_PI": "0.42"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "text_ablation"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.6751895947124474,
+          "published": "0.675",
+          "rounded": "0.675",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0003104052875526
+        },
+        "K": {
+          "calculated": 0.8398655791786648,
+          "published": "0.84",
+          "rounded": "0.84",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0048655791786648
+        },
+        "C": {
+          "calculated": 0.9368136895528089,
+          "published": "0.94",
+          "rounded": "0.94",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0018136895528089
+        },
+        "mean_PI": {
+          "calculated": 3.6281692344552994,
+          "published": "3.63",
+          "rounded": "3.63",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0031692344552994
+        },
+        "sd_PI": {
+          "calculated": 0.4180202838247625,
+          "published": "0.42",
+          "rounded": "0.42",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0030202838247625
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "FLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 11,
+        "rho_percent": "69.2",
+        "K": "0.64",
+        "R": "0.562",
+        "C": "0.70",
+        "mean_PI": "3.39",
+        "sd_PI": "0.79"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "text_ablation"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.561800151479626,
+          "published": "0.562",
+          "rounded": "0.562",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.000300151479626
+        },
+        "K": {
+          "calculated": 0.6430336264544767,
+          "published": "0.64",
+          "rounded": "0.64",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0019663735455233
+        },
+        "C": {
+          "calculated": 0.6984996451201188,
+          "published": "0.70",
+          "rounded": "0.70",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0034996451201188
+        },
+        "mean_PI": {
+          "calculated": 3.393355262948854,
+          "published": "3.39",
+          "rounded": "3.39",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.001644737051146
+        },
+        "sd_PI": {
+          "calculated": 0.7867469211230014,
+          "published": "0.79",
+          "rounded": "0.79",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0017469211230014
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "1",
+      "published_tex": {
+        "source_row": 12,
+        "rho_percent": "91.9",
+        "K": "0.82",
+        "R": "0.740",
+        "C": "0.93",
+        "mean_PI": "3.67",
+        "sd_PI": "0.36"
+      },
+      "rho_status": "published_only",
+      "status": "published_only"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "avg.",
+      "published_tex": {
+        "source_row": 13,
+        "rho_percent": "90.2",
+        "K": "0.88",
+        "R": "0.724",
+        "C": "0.96",
+        "mean_PI": "3.77",
+        "sd_PI": "0.31"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.7242585064693531,
+          "published": "0.724",
+          "rounded": "0.724",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0002414935306469
+        },
+        "K": {
+          "calculated": 0.8829149557684906,
+          "published": "0.88",
+          "rounded": "0.88",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0020850442315094
+        },
+        "C": {
+          "calculated": 0.9626745507355544,
+          "published": "0.96",
+          "rounded": "0.96",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0023254492644456
+        },
+        "mean_PI": {
+          "calculated": 3.765001356184949,
+          "published": "3.77",
+          "rounded": "3.77",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 1.356184949e-06
+        },
+        "sd_PI": {
+          "calculated": 0.30887603131578545,
+          "published": "0.31",
+          "rounded": "0.31",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00387603131578545
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "full",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "FLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 13,
+        "rho_percent": "84.7",
+        "K": "0.72",
+        "R": "0.687",
+        "C": "0.80",
+        "mean_PI": "3.67",
+        "sd_PI": "0.55"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.687036027594022,
+          "published": "0.687",
+          "rounded": "0.687",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.000463972405978
+        },
+        "K": {
+          "calculated": 0.7163305254427548,
+          "published": "0.72",
+          "rounded": "0.72",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0013305254427548
+        },
+        "C": {
+          "calculated": 0.7954010472941736,
+          "published": "0.80",
+          "rounded": "0.80",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0004010472941736
+        },
+        "mean_PI": {
+          "calculated": 3.6746779731658004,
+          "published": "3.67",
+          "rounded": "3.67",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0003220268341996
+        },
+        "sd_PI": {
+          "calculated": 0.5511326792376724,
+          "published": "0.55",
+          "rounded": "0.55",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0038673207623276
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 1.5,
+      "method": "SSR",
+      "anchor": "3",
+      "published_tex": {
+        "source_row": 14,
+        "rho_percent": "76.3",
+        "K": "0.81",
+        "R": "0.611",
+        "C": "0.92",
+        "mean_PI": "3.56",
+        "sd_PI": "0.40"
+      },
+      "rho_status": "published_only",
+      "status": "published_only"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "3",
+      "published_tex": {
+        "source_row": 15,
+        "rho_percent": "72.7",
+        "K": "0.81",
+        "R": "0.581",
+        "C": "0.91",
+        "mean_PI": "3.56",
+        "sd_PI": "0.42"
+      },
+      "rho_status": "published_only",
+      "status": "published_only"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "avg.",
+      "published_tex": {
+        "source_row": 16,
+        "rho_percent": "73.0",
+        "K": "0.80",
+        "R": "0.583",
+        "C": "0.91",
+        "mean_PI": "3.52",
+        "sd_PI": "0.45"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "text_ablation"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.5834364534450253,
+          "published": "0.583",
+          "rounded": "0.583",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 6.35465549747e-05
+        },
+        "K": {
+          "calculated": 0.7993990595937344,
+          "published": "0.80",
+          "rounded": "0.80",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0043990595937344
+        },
+        "C": {
+          "calculated": 0.9091243464177069,
+          "published": "0.91",
+          "rounded": "0.91",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0041243464177069
+        },
+        "mean_PI": {
+          "calculated": 3.521319230433943,
+          "published": "3.52",
+          "rounded": "3.52",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.003680769566057
+        },
+        "sd_PI": {
+          "calculated": 0.4467055533474956,
+          "published": "0.45",
+          "rounded": "0.45",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0017055533474956
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "FLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 16,
+        "rho_percent": "73.5",
+        "K": "0.62",
+        "R": "0.589",
+        "C": "0.69",
+        "mean_PI": "3.57",
+        "sd_PI": "0.86"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "text_ablation"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.5894635049456158,
+          "published": "0.589",
+          "rounded": "0.589",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 3.64950543842e-05
+        },
+        "K": {
+          "calculated": 0.6189035100945584,
+          "published": "0.62",
+          "rounded": "0.62",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0039035100945584
+        },
+        "C": {
+          "calculated": 0.685991281745636,
+          "published": "0.69",
+          "rounded": "0.69",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.000991281745636
+        },
+        "mean_PI": {
+          "calculated": 3.572178362345408,
+          "published": "3.57",
+          "rounded": "3.57",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.002821637654592
+        },
+        "sd_PI": {
+          "calculated": 0.8588556632788668,
+          "published": "0.86",
+          "rounded": "0.86",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0038556632788668
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "5",
+      "published_tex": {
+        "source_row": 17,
+        "rho_percent": "92.4",
+        "K": "0.82",
+        "R": "0.737",
+        "C": "0.92",
+        "mean_PI": "3.64",
+        "sd_PI": "0.45"
+      },
+      "rho_status": "published_only",
+      "status": "published_only"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "avg.",
+      "published_tex": {
+        "source_row": 18,
+        "rho_percent": "90.6",
+        "K": "0.80",
+        "R": "0.720",
+        "C": "0.91",
+        "mean_PI": "3.51",
+        "sd_PI": "0.42"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.7196546509623964,
+          "published": "0.720",
+          "rounded": "0.720",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0001546509623964
+        },
+        "K": {
+          "calculated": 0.7956887926332135,
+          "published": "0.80",
+          "rounded": "0.80",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0006887926332135
+        },
+        "C": {
+          "calculated": 0.9116619804445834,
+          "published": "0.91",
+          "rounded": "0.91",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0033380195554166
+        },
+        "mean_PI": {
+          "calculated": 3.511260572191409,
+          "published": "3.51",
+          "rounded": "3.51",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.003739427808591
+        },
+        "sd_PI": {
+          "calculated": 0.42101044425609024,
+          "published": "0.42",
+          "rounded": "0.42",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00398955574390976
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "full",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "FLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 18,
+        "rho_percent": "92.1",
+        "K": "0.59",
+        "R": "0.736",
+        "C": "0.64",
+        "mean_PI": "3.33",
+        "sd_PI": "0.75"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "primary"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.7360153827371889,
+          "published": "0.736",
+          "rounded": "0.736",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0004846172628111
+        },
+        "K": {
+          "calculated": 0.5910965774518836,
+          "published": "0.59",
+          "rounded": "0.59",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0039034225481164
+        },
+        "C": {
+          "calculated": 0.6401638696212781,
+          "published": "0.64",
+          "rounded": "0.64",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0048361303787219
+        },
+        "mean_PI": {
+          "calculated": 3.328830174550955,
+          "published": "3.33",
+          "rounded": "3.33",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.003830174550955
+        },
+        "sd_PI": {
+          "calculated": 0.7516085092229228,
+          "published": "0.75",
+          "rounded": "0.75",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0033914907770772
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "none",
+      "stimulus": "text",
+      "temperature": 1.5,
+      "method": "SSR",
+      "anchor": "4",
+      "published_tex": {
+        "source_row": 19,
+        "rho_percent": "50.1",
+        "K": "0.92",
+        "R": "0.409",
+        "C": "0.98",
+        "mean_PI": "4.05",
+        "sd_PI": "0.12"
+      },
+      "rho_status": "published_only",
+      "status": "published_only"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "none",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "4",
+      "published_tex": {
+        "source_row": 20,
+        "rho_percent": "45.3",
+        "K": "0.91",
+        "R": "0.390",
+        "C": "0.97",
+        "mean_PI": "4.09",
+        "sd_PI": "0.16"
+      },
+      "rho_status": "published_only",
+      "status": "published_only"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "none",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "avg.",
+      "published_tex": {
+        "source_row": 21,
+        "rho_percent": "47.4",
+        "K": "0.91",
+        "R": "0.408",
+        "C": "0.98",
+        "mean_PI": "3.92",
+        "sd_PI": "0.14"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "text_ablation"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.4082094961272492,
+          "published": "0.408",
+          "rounded": "0.408",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0002905038727508
+        },
+        "K": {
+          "calculated": 0.9107560812240274,
+          "published": "0.91",
+          "rounded": "0.91",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0042439187759726
+        },
+        "C": {
+          "calculated": 0.9768506435315486,
+          "published": "0.98",
+          "rounded": "0.98",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0018506435315486
+        },
+        "mean_PI": {
+          "calculated": 3.91743922983823,
+          "published": "3.92",
+          "rounded": "3.92",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00243922983823
+        },
+        "sd_PI": {
+          "calculated": 0.13919909033511266,
+          "published": "0.14",
+          "rounded": "0.14",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00419909033511266
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "GPT-4o",
+      "demographics": "none",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "FLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 21,
+        "rho_percent": "41.2",
+        "K": "0.57",
+        "R": "0.324",
+        "C": "0.77",
+        "mean_PI": "4.61",
+        "sd_PI": "0.51"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "text_ablation"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.3243844403389428,
+          "published": "0.324",
+          "rounded": "0.324",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0001155596610572
+        },
+        "K": {
+          "calculated": 0.5718494159325643,
+          "published": "0.57",
+          "rounded": "0.57",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0031505840674357
+        },
+        "C": {
+          "calculated": 0.774142076245234,
+          "published": "0.77",
+          "rounded": "0.77",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.000857923754766
+        },
+        "mean_PI": {
+          "calculated": 4.613530701446653,
+          "published": "4.61",
+          "rounded": "4.61",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.001469298553347
+        },
+        "sd_PI": {
+          "calculated": 0.5079291300442726,
+          "published": "0.51",
+          "rounded": "0.51",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0029291300442726
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "none",
+      "stimulus": "text",
+      "temperature": 1.5,
+      "method": "SSR",
+      "anchor": "3",
+      "published_tex": {
+        "source_row": 22,
+        "rho_percent": "60.5",
+        "K": "0.87",
+        "R": "0.481",
+        "C": "0.95",
+        "mean_PI": "3.85",
+        "sd_PI": "0.24"
+      },
+      "rho_status": "published_only",
+      "status": "published_only"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "none",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "3",
+      "published_tex": {
+        "source_row": 23,
+        "rho_percent": "49.5",
+        "K": "0.87",
+        "R": "0.411",
+        "C": "0.95",
+        "mean_PI": "3.90",
+        "sd_PI": "0.26"
+      },
+      "rho_status": "published_only",
+      "status": "published_only"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "none",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "avg.",
+      "published_tex": {
+        "source_row": 24,
+        "rho_percent": "57.4",
+        "K": "0.91",
+        "R": "0.481",
+        "C": "0.97",
+        "mean_PI": "3.90",
+        "sd_PI": "0.26"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "text_ablation"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.48146673251950317,
+          "published": "0.481",
+          "rounded": "0.481",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 3.326748049683e-05
+        },
+        "K": {
+          "calculated": 0.9062109976506425,
+          "published": "0.91",
+          "rounded": "0.91",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0012109976506425
+        },
+        "C": {
+          "calculated": 0.9709686243481424,
+          "published": "0.97",
+          "rounded": "0.97",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0040313756518576
+        },
+        "mean_PI": {
+          "calculated": 3.895627676049929,
+          "published": "3.90",
+          "rounded": "3.90",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.000627676049929
+        },
+        "sd_PI": {
+          "calculated": 0.2595251266350673,
+          "published": "0.26",
+          "rounded": "0.26",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0045251266350673
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "none",
+      "stimulus": "text",
+      "temperature": 0.5,
+      "method": "FLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 24,
+        "rho_percent": "58.0",
+        "K": "0.62",
+        "R": "0.480",
+        "C": "0.75",
+        "mean_PI": "4.26",
+        "sd_PI": "0.58"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "text_ablation"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.47961854349011723,
+          "published": "0.480",
+          "rounded": "0.480",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00011854349011723
+        },
+        "K": {
+          "calculated": 0.6208845022256212,
+          "published": "0.62",
+          "rounded": "0.62",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0041154977743788
+        },
+        "C": {
+          "calculated": 0.7467830692322842,
+          "published": "0.75",
+          "rounded": "0.75",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0017830692322842
+        },
+        "mean_PI": {
+          "calculated": 4.257887424917938,
+          "published": "4.26",
+          "rounded": "4.26",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.002887424917938
+        },
+        "sd_PI": {
+          "calculated": 0.5757779880858336,
+          "published": "0.58",
+          "rounded": "0.58",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0007779880858336
+        }
+      },
+      "status": "verified_at_print_precision"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "none",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "4",
+      "published_tex": {
+        "source_row": 25,
+        "rho_percent": "50.1",
+        "K": "0.91",
+        "R": "0.414",
+        "C": "0.98",
+        "mean_PI": "4.09",
+        "sd_PI": "0.07"
+      },
+      "rho_status": "published_only",
+      "status": "published_only",
+      "figure_caption_claim": "Figures 29–31 claim this best set; their plotted distribution disagrees with this row.",
+      "caption_attribution_test_only": {
+        "R": {
+          "calculated": 0.1430772455416093,
+          "published": "0.414",
+          "rounded": "0.143",
+          "at_published_precision": false,
+          "distance_to_nearest_rounding_boundary": 0.0004227544583907
+        },
+        "K": {
+          "calculated": 0.9129293471583357,
+          "published": "0.91",
+          "rounded": "0.91",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0020706528416643
+        },
+        "C": {
+          "calculated": 0.9795985506609759,
+          "published": "0.98",
+          "rounded": "0.98",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0045985506609759
+        },
+        "mean_PI": {
+          "calculated": 3.9403958681395586,
+          "published": "4.09",
+          "rounded": "3.94",
+          "at_published_precision": false,
+          "distance_to_nearest_rounding_boundary": 0.0046041318604414
+        },
+        "sd_PI": {
+          "calculated": 0.07664178024981053,
+          "published": "0.07",
+          "rounded": "0.08",
+          "at_published_precision": false,
+          "distance_to_nearest_rounding_boundary": 0.00164178024981053
+        }
+      }
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "none",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "SSR",
+      "anchor": "avg.",
+      "published_tex": {
+        "source_row": 26,
+        "rho_percent": "15.5",
+        "K": "0.91",
+        "R": "0.143",
+        "C": "0.98",
+        "mean_PI": "3.94",
+        "sd_PI": "0.08"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "image_no_demographics"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.1430772455416093,
+          "published": "0.143",
+          "rounded": "0.143",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0004227544583907
+        },
+        "K": {
+          "calculated": 0.9129293471583357,
+          "published": "0.91",
+          "rounded": "0.91",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0020706528416643
+        },
+        "C": {
+          "calculated": 0.9795985506609759,
+          "published": "0.98",
+          "rounded": "0.98",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0045985506609759
+        },
+        "mean_PI": {
+          "calculated": 3.9403958681395586,
+          "published": "3.94",
+          "rounded": "3.94",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0046041318604414
+        },
+        "sd_PI": {
+          "calculated": 0.07664178024981053,
+          "published": "0.08",
+          "rounded": "0.08",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.00164178024981053
+        }
+      },
+      "status": "ambiguous_figure_ownership"
+    },
+    {
+      "model": "Gemini-2.0-Flash",
+      "demographics": "none",
+      "stimulus": "image",
+      "temperature": 0.5,
+      "method": "FLR",
+      "anchor": "n/a",
+      "published_tex": {
+        "source_row": 26,
+        "rho_percent": "64.3",
+        "K": "0.67",
+        "R": "0.530",
+        "C": "0.78",
+        "mean_PI": "4.25",
+        "sd_PI": "0.34"
+      },
+      "rho_status": "published_only",
+      "n_concepts": 57,
+      "sources": [
+        "image_no_demographics"
+      ],
+      "checks": {
+        "R": {
+          "calculated": 0.5300385807272548,
+          "published": "0.530",
+          "rounded": "0.530",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0004614192727452
+        },
+        "K": {
+          "calculated": 0.6733479966072919,
+          "published": "0.67",
+          "rounded": "0.67",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0016520033927081
+        },
+        "C": {
+          "calculated": 0.7841463960191268,
+          "published": "0.78",
+          "rounded": "0.78",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0008536039808732
+        },
+        "mean_PI": {
+          "calculated": 4.246724931766487,
+          "published": "4.25",
+          "rounded": "4.25",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.001724931766487
+        },
+        "sd_PI": {
+          "calculated": 0.3434262785889977,
+          "published": "0.34",
+          "rounded": "0.34",
+          "at_published_precision": true,
+          "distance_to_nearest_rounding_boundary": 0.0015737214110023
+        }
+      },
+      "status": "verified_at_print_precision"
+    }
+  ]
+}
